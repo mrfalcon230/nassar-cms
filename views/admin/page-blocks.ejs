@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<form method="post" action="/admin/pages/<%= page.id %>/blocks" class="ad-form" id="blockForm">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="blocks" id="blocksInput" value="<%= JSON.stringify(blocks) %>">
+  <div class="ad-toolbar">
+    <p class="ad-muted">Build the page from blocks. Drag the handle or use ↑ ↓ to reorder. Nothing goes live until you save with <strong>Published</strong> ticked.</p>
+    <div class="ad-toolbar-actions">
+      <button type="submit" class="ad-btn ad-btn--primary">Save blocks</button>
+      <button type="submit" class="ad-btn" formaction="/admin/pages/<%= page.id %>/preview" formtarget="_blank" id="previewBtn">Preview</button>
+      <a class="ad-btn" href="/admin/pages">Back to pages</a>
+    </div>
+  </div>
+  <div class="ad-blocks-layout">
+    <section class="ad-card ad-blocks-canvas-card">
+      <h2>Page blocks</h2>
+      <div class="ad-blocks-canvas" id="blockCanvas" data-types='<%= JSON.stringify(types) %>' data-categories='<%= JSON.stringify(categories) %>'></div>
+      <p class="ad-muted ad-small" id="emptyHint">No blocks yet. Add one from the palette on the right.</p>
+    </section>
+    <aside class="ad-card ad-blocks-side">
+      <h2>Add a block</h2>
+      <div class="ad-palette" id="blockPalette">
+        <% types.forEach(function(t){ %>
+          <button type="button" class="ad-palette-btn" data-add="<%= t.id %>"><%= t.label %></button>
+        <% }) %>
+      </div>
+      <h2 class="ad-mt">Page</h2>
+      <label class="ad-field"><span>Title</span><input name="title" value="<%= page.title %>" required></label>
+      <label class="ad-field"><span>Slug</span><input name="slug" value="<%= page.slug %>"></label>
+      <label class="ad-check"><input type="checkbox" name="published" value="1" <%= page.published ? 'checked' : '' %>> Published</label>
+      <p class="ad-muted ad-small">Served at <code>/p/<%= page.slug %></code></p>
+    </aside>
+  </div>
+</form>
+<script src="/js/blocks-editor.js" defer></script>
+<%- include('partials/foot') %>

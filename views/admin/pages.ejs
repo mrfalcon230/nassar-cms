@@ -15,6 +15,7 @@
           <td data-label="Actions" class="ad-right">
             <a class="ad-btn ad-btn--sm" href="/p/<%= page.slug %>" target="_blank" rel="noopener">View</a>
             <a class="ad-btn ad-btn--sm" href="/admin/pages/<%= page.id %>/edit">Edit</a>
+            <a class="ad-btn ad-btn--sm" href="/admin/pages/<%= page.id %>/blocks">Blocks</a>
             <form method="post" action="/admin/pages/<%= page.id %>/delete" class="ad-inline" onsubmit="return confirm('Delete this page?');">
               <input type="hidden" name="_csrf" value="<%= csrf %>">
               <button class="ad-btn ad-btn--sm ad-btn--danger" type="submit">Delete</button>

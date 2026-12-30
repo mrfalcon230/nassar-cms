@@ -38,6 +38,7 @@
   <div class="ad-form-actions">
     <button type="submit" class="ad-btn ad-btn--primary">Save page</button>
     <a class="ad-btn" href="/admin/pages">Cancel</a>
+    <% if (page) { %><a class="ad-btn" href="/admin/pages/<%= page.id %>/blocks">Block editor</a><% } %>
   </div>
 </form>
 <%- include('partials/foot') %>

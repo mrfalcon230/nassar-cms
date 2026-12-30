@@ -14,13 +14,17 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.2.0",
     "cookie-session": "^2.1.1",
     "ejs": "^7.0.2",
     "express": "^4.22.3",
     "multer": "^2.5.0",
     "pg": "^8.23.1",
-    "puppeteer-core": "^26.3.0",
     "slugify": "^1.6.9"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
   }
 }

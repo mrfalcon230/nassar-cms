@@ -6,6 +6,7 @@ const bcrypt = require('bcryptjs');
 const { all, get, run, newId } = require('../lib/db');
 const { requireLogin, requireArea, attemptLogin, ROLES } = require('../lib/auth');
 const { slugify, sanitizeHtml, checkCsrf, flash, excerptFrom, clearSettingsCache, settings } = require('../lib/helpers');
+const { TYPES, parseBlocks, renderBlocks } = require('../lib/blocks');
 
 const router = express.Router();
 
@@ -516,6 +517,84 @@ router.post('/pages/:id', requireArea('pages'), async (req, res, next) => {
         );
         flash(req, 'ok', `Page “${title}” saved.`);
         res.redirect('/admin/pages');
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.get('/pages/:id/blocks', requireArea('pages'), async (req, res, next) => {
+    try {
+        const page = await get('SELECT * FROM pages WHERE id = ?', [req.params.id]);
+        if (!page) return next();
+        res.render('admin/page-blocks', {
+            title: `Blocks — ${page.title}`,
+            page,
+            blocks: parseBlocks(page.blocks),
+            types: TYPES,
+            categories: await all('SELECT slug, name FROM categories ORDER BY position'),
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.post('/pages/:id/blocks', requireArea('pages'), async (req, res, next) => {
+    try {
+        if (!checkCsrf(req)) return res.redirect(`/admin/pages/${req.params.id}/blocks`);
+        const page = await get('SELECT * FROM pages WHERE id = ?', [req.params.id]);
+        if (!page) return next();
+        const raw = String(req.body.blocks || '[]');
+        let parsed;
+        try {
+            parsed = JSON.parse(raw);
+        } catch (error) {
+            flash(req, 'error', 'The blocks could not be read. Nothing was saved.');
+            return res.redirect(`/admin/pages/${page.id}/blocks`);
+        }
+        const clean = parseBlocks(parsed);
+        const title = String(req.body.title || '').trim() || page.title;
+        await run(
+            'UPDATE pages SET title = ?, slug = ?, blocks = ?, published = ?, updated_at = ? WHERE id = ?',
+            [
+                title,
+                slugify(req.body.slug || title, 'page'),
+                JSON.stringify(clean),
+                req.body.published ? 1 : 0,
+                new Date().toISOString(),
+                page.id,
+            ],
+        );
+        clearSettingsCache();
+        flash(req, 'ok', `Page “${title}” saved with ${clean.length} block${clean.length === 1 ? '' : 's'}.`);
+        res.redirect(`/admin/pages/${page.id}/blocks`);
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.post('/pages/:id/preview', requireArea('pages'), async (req, res, next) => {
+    try {
+        const page = await get('SELECT * FROM pages WHERE id = ?', [req.params.id]);
+        if (!page) return next();
+        let blocks = parseBlocks(page.blocks);
+        if (req.body && typeof req.body.blocks === 'string') {
+            try {
+                blocks = parseBlocks(JSON.parse(req.body.blocks));
+            } catch (error) {
+                /* keep the saved blocks */
+            }
+        }
+        const body = await renderBlocks(blocks, {
+            mediaUrl: res.locals.mediaUrl,
+            query: all,
+            csrf: res.locals.csrf,
+            settings: res.locals.s,
+        });
+        res.render('public/page', {
+            title: `Preview — ${req.body.title || page.title}`,
+            page: Object.assign({}, page, { title: req.body.title || page.title, body }),
+            preview: true,
+        });
     } catch (error) {
         next(error);
     }

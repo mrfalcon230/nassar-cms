@@ -33,6 +33,27 @@ app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
 app.use(loadUser);
 
+let ready = null;
+function ensureReady() {
+    if (!ready) {
+        ready = migrate().catch((error) => {
+            console.error('[boot] migration failed', error);
+            ready = null;
+            throw error;
+        });
+    }
+    return ready;
+}
+
+app.use(async (req, res, next) => {
+    try {
+        await ensureReady();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
+
 app.use(async (req, res, next) => {
     try {
         const settings = await helpers.settings();
@@ -74,13 +95,12 @@ app.use((error, req, res, next) => {
     res.status(status).render('public/error', { title: 'Something went wrong', error });
 });
 
-migrate()
-    .then(() => {
-        app.listen(PORT, () => console.log(`[nassar-cms] listening on :${PORT}`));
-    })
-    .catch((error) => {
-        console.error('[boot] migration failed', error);
-        process.exit(1);
-    });
+if (!process.env.VERCEL) {
+    ensureReady()
+        .then(() => {
+            app.listen(PORT, () => console.log(`[nassar-cms] listening on :${PORT}`));
+        })
+        .catch(() => process.exit(1));
+}
 
 module.exports = app;

@@ -1,5 +1,6 @@
 <%- include('partials/head', { seoTitle: page.seo_title || (page.title + ' — ' + s.site_name), seoDescription: page.seo_description }) %>
 <%- include('partials/header') %>
+<% if (typeof preview !== 'undefined' && preview) { %><div class="ng-previewbar">Preview — this page is not published yet. Only signed-in staff can see this view.</div><% } %>
 <main>
   <div class="ng-pagehead">
     <p class="ng-kicker"><%= s.site_name %></p>

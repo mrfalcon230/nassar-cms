@@ -226,3 +226,14 @@
     paintCount();
     renderCart();
 })();
+
+/* tabs block */
+document.addEventListener('click', function (event) {
+  var button = event.target.closest('.ng-b-tab');
+  if (!button) return;
+  var tabs = button.closest('.ng-b-tabs');
+  if (!tabs) return;
+  var index = button.getAttribute('data-tab');
+  tabs.querySelectorAll('.ng-b-tab').forEach(function (b) { b.classList.toggle('is-on', b === button); });
+  tabs.querySelectorAll('.ng-b-tabpanel').forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-panel') === index); });
+});

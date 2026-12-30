@@ -186,7 +186,11 @@ router.get('/p/:slug', async (req, res, next) => {
     try {
         const page = await get('SELECT * FROM pages WHERE slug = ? AND published = 1', [req.params.slug]);
         if (!page) return next();
-        res.render('public/page', { title: page.title, page });
+        const { renderBlocks } = require('../lib/blocks');
+        const body = page.blocks
+            ? await renderBlocks(page.blocks, { mediaUrl: res.locals.mediaUrl, query: all, csrf: res.locals.csrf, settings: res.locals.s })
+            : page.body;
+        res.render('public/page', { title: page.title, page: Object.assign({}, page, { body }) });
     } catch (error) {
         next(error);
     }
