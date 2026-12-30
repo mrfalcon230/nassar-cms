@@ -1,10 +1,10 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
 <main>
-  <nav class="ng-crumb" aria-label="Breadcrumb"><a href="/products">Products</a><span class="ng-crumb-sep">/</span><span><%= category.name %></span></nav>
+  <nav class="ng-crumb" aria-label="Breadcrumb"><a href="/products"><%= tstr('Products') %></a><span class="ng-crumb-sep">/</span><span><%= pick(category, "name") %></span></nav>
   <div class="ng-pagehead">
     <p class="ng-kicker"><%= category.tagline %></p>
-    <h1 class="ng-h1"><%= category.name %></h1>
+    <h1 class="ng-h1"><%= pick(category, "name") %></h1>
     <p class="ng-lede"><%= category.blurb %></p>
   </div>
   <section class="ng-section">
@@ -14,27 +14,27 @@
           <article class="ng-card ng-prodcard">
             <a href="/product/<%= product.slug %>" class="ng-prodcard-top">
               <span class="ng-prodcard-art">
-                <% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= product.name %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: category.art || 'wire' }) %><% } %>
+                <% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= pick(product, "name") %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: category.art || 'wire' }) %><% } %>
               </span>
-              <span class="ng-prodcard-name"><%= product.name %></span>
+              <span class="ng-prodcard-name"><%= pick(product, "name") %></span>
               <span class="ng-prodcard-blurb"><%= product.blurb %></span>
             </a>
             <div class="ng-prodcard-foot">
-              <span class="ng-chip"><%= category.name %></span>
+              <span class="ng-chip"><%= pick(category, "name") %></span>
               <div class="ng-prodcard-actions">
-                <a href="/product/<%= product.slug %>" class="ng-textlink">Details</a>
-                <button type="button" class="ng-btn ng-btn--small" data-add="<%= product.slug %>" data-name="<%= product.name %>">Add to quote</button>
+                <a href="/product/<%= product.slug %>" class="ng-textlink"><%= tstr('Details') %></a>
+                <button type="button" class="ng-btn ng-btn--small" data-add="<%= product.slug %>" data-name="<%= pick(product, "name") %>"><%= tstr('Add to quote') %></button>
               </div>
             </div>
           </article>
         <% }) %>
       </div>
-      <% if (!products.length) { %><p class="ng-note">No products in this line yet.</p><% } %>
+      <% if (!products.length) { %><p class="ng-note"><%= tstr('No products in this line yet.') %></p><% } %>
     </div>
   </section>
   <section class="ng-section ng-section--cream">
     <div class="ng-wrap">
-      <div class="ng-sechead"><div><p class="ng-kicker">Other lines</p><h2 class="ng-h2">Keep browsing</h2></div></div>
+      <div class="ng-sechead"><div><p class="ng-kicker"><%= tstr('Other lines') %></p><h2 class="ng-h2"><%= tstr('Keep browsing') %></h2></div></div>
       <div class="ng-grid ng-grid--3">
         <% categories.filter(function(item){ return item.slug !== category.slug; }).slice(0, 3).forEach(function(item){ %>
           <a href="/products/<%= item.slug %>" class="ng-card ng-catcard">

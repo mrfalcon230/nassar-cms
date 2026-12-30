@@ -52,7 +52,7 @@
 <footer class="ng-footer ng-footer--minimal">
   <div class="ng-wrap ng-min-foot">
     <span>© <%= year %> <%= s.site_legal %></span>
-    <nav class="ng-min-foot-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %><a href="mailto:<%= s.email %>">Email</a></nav>
+    <nav class="ng-min-foot-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %><a href="mailto:<%= s.email %>"><%= tstr('Email') %></a></nav>
   </div>
 </footer>
 <% } else { %>

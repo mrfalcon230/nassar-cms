@@ -41,6 +41,7 @@ app.use((req, res, next) => {
     res.locals.dir = lang === 'ar' ? 'rtl' : 'ltr';
     res.locals.t = (key) => i18n.t(lang, key);
     res.locals.pick = (row, field) => i18n.pick(row, field, lang);
+    res.locals.tstr = (text) => i18n.tstr(lang, text);
     res.locals.whatsappLink = i18n.whatsappLink;
     res.locals.langSwitchUrl = (code) => '/lang/' + code + '?next=' + encodeURIComponent(req.originalUrl || '/');
     next();

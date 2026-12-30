@@ -119,7 +119,7 @@
         <% featured.forEach(function(product){ %>
           <article class="ng-card ng-prodcard ng-prodcard--<%= theme %>">
             <a href="/product/<%= product.slug %>" class="ng-prodcard-top">
-              <span class="ng-prodcard-art"><% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= product.name %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: product.category_art || 'wire' }) %><% } %></span>
+              <span class="ng-prodcard-art"><% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= pick(product, "name") %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: product.category_art || 'wire' }) %><% } %></span>
               <span class="ng-prodcard-name"><%= pick(product, "name") %></span>
               <span class="ng-prodcard-blurb"><%= pick(product, "blurb") %></span>
             </a>
@@ -148,11 +148,11 @@
         <% posts.forEach(function(post){ %>
           <article class="ng-card ng-postcard">
             <a href="/blog/<%= post.slug %>" class="ng-postcard-link">
-              <% if (post.cover_image) { %><span class="ng-postcard-media"><img src="/media/<%= post.cover_image %>" alt="<%= post.title %>" loading="lazy"></span><% } %>
+              <% if (post.cover_image) { %><span class="ng-postcard-media"><img src="/media/<%= post.cover_image %>" alt="<%= pick(post, "title") %>" loading="lazy"></span><% } %>
               <span class="ng-postcard-body">
                 <span class="ng-role"><%= h.fmtDate(post.published_at || post.created_at) %></span>
                 <span class="ng-postcard-title"><%= pick(post, "title") %></span>
-                <span class="ng-postcard-excerpt"><%= post.excerpt %></span>
+                <span class="ng-postcard-excerpt"><%= pick(post, "excerpt") %></span>
               </span>
             </a>
           </article>

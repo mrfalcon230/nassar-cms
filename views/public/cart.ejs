@@ -2,40 +2,40 @@
 <%- include('partials/header') %>
 <main>
   <div class="ng-pagehead">
-    <p class="ng-kicker">Quote request</p>
-    <h1 class="ng-h1">Your list</h1>
+    <p class="ng-kicker"><%= tstr('Quote request') %></p>
+    <h1 class="ng-h1"><%= tstr('Your list') %></h1>
     <p class="ng-lede"><%= s.quote_notice %></p>
   </div>
   <section class="ng-section">
     <div class="ng-wrap">
       <div data-cart-root>
         <div class="ng-empty" data-cart-empty hidden>
-          <p class="ng-body ng-body--lead">The list is empty.</p>
-          <p class="ng-body">Browse the product lines and add what you need.</p>
-          <a href="/products" class="ng-btn ng-btn--orange">Browse products</a>
+          <p class="ng-body ng-body--lead"><%= tstr('The list is empty.') %></p>
+          <p class="ng-body"><%= tstr('Browse the product lines and add what you need.') %></p>
+          <a href="/products" class="ng-btn ng-btn--orange"><%= tstr('Browse products') %></a>
         </div>
         <div data-cart-filled hidden>
           <ul class="ng-cartlist" data-cart-list></ul>
           <form class="ng-form ng-cart-form" data-quote-form>
             <div class="ng-form-row">
-              <label class="ng-field"><span>Your name</span><input name="name" required autocomplete="name"></label>
-              <label class="ng-field"><span>Company</span><input name="company" autocomplete="organization"></label>
+              <label class="ng-field"><span><%= tstr('Your name') %></span><input name="name" required autocomplete="name"></label>
+              <label class="ng-field"><span><%= tstr('Company') %></span><input name="company" autocomplete="organization"></label>
             </div>
             <div class="ng-form-row">
-              <label class="ng-field"><span>Email</span><input type="email" name="email" required autocomplete="email" inputmode="email"></label>
-              <label class="ng-field"><span>Phone</span><input name="phone" autocomplete="tel" inputmode="tel"></label>
+              <label class="ng-field"><span><%= tstr('Email') %></span><input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+              <label class="ng-field"><span><%= tstr('Phone') %></span><input name="phone" autocomplete="tel" inputmode="tel"></label>
             </div>
-            <label class="ng-field"><span>Notes (gauge, delivery date, packing)</span><textarea name="message" rows="4"></textarea></label>
+            <label class="ng-field"><span><%= tstr('Notes (gauge, delivery date, packing)') %></span><textarea name="message" rows="4"></textarea></label>
             <div class="ng-form-actions">
-              <button type="submit" class="ng-btn ng-btn--orange">Send quote request</button>
-              <button type="button" class="ng-textlink" data-cart-clear>Clear list</button>
+              <button type="submit" class="ng-btn ng-btn--orange"><%= tstr('Send quote request') %></button>
+              <button type="button" class="ng-textlink" data-cart-clear><%= tstr('Clear list') %></button>
               <span class="ng-note" data-quote-status role="status"></span>
             </div>
           </form>
           <div class="ng-card ng-pad ng-success" data-quote-done hidden>
             <h3 class="ng-h3">Request sent — reference <span data-quote-ref></span></h3>
-            <p class="ng-body">The sales desk has the list and answers within one working day.</p>
-            <a href="/products" class="ng-btn ng-btn--quiet">Back to products</a>
+            <p class="ng-body"><%= tstr('The sales desk has the list and answers within one working day.') %></p>
+            <a href="/products" class="ng-btn ng-btn--quiet"><%= tstr('Back to products') %></a>
           </div>
         </div>
       </div>

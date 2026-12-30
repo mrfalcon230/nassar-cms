@@ -3,16 +3,16 @@
 <main>
   <article class="ng-article">
     <div class="ng-wrap ng-article-head">
-      <nav class="ng-crumb" aria-label="Breadcrumb"><a href="/blog">Blog</a><span class="ng-crumb-sep">/</span><span><%= post.title %></span></nav>
+      <nav class="ng-crumb" aria-label="Breadcrumb"><a href="/blog"><%= tstr('Blog') %></a><span class="ng-crumb-sep">/</span><span><%= pick(post, "title") %></span></nav>
       <p class="ng-kicker"><%= h.fmtDate(post.published_at || post.created_at) %></p>
-      <h1 class="ng-h1"><%= post.title %></h1>
-      <p class="ng-lede"><%= post.excerpt %></p>
+      <h1 class="ng-h1"><%= pick(post, "title") %></h1>
+      <p class="ng-lede"><%= pick(post, "excerpt") %></p>
       <% if (postTags.length) { %>
         <p class="ng-tags"><% postTags.forEach(function(t){ %><a class="ng-chip" href="/blog/tag/<%= t.slug %>"><%= t.name %></a><% }) %></p>
       <% } %>
     </div>
     <% if (post.cover_image) { %>
-      <div class="ng-wrap"><figure class="ng-article-cover"><img src="/media/<%= post.cover_image %>" alt="<%= post.title %>"></figure></div>
+      <div class="ng-wrap"><figure class="ng-article-cover"><img src="/media/<%= post.cover_image %>" alt="<%= pick(post, "title") %>"></figure></div>
     <% } %>
     <div class="ng-wrap ng-article-body">
       <%- post.body %>
