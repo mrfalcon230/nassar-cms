@@ -48,7 +48,7 @@
 <header class="ng-header">
   <div class="ng-topbar">
     <div class="ng-wrap ng-topbar-inner">
-      <a class="ng-topbar-item" href="tel:<%= (s.phone || '').replace(/\s/g, '') %>">Hotline <%= s.hotline %></a>
+      <a class="ng-topbar-item" href="tel:<%= (s.phone || '').replace(/\s/g, '') %>"><%= t('label.hotline') %> <%= s.hotline %></a>
       <a class="ng-topbar-item" href="mailto:<%= s.email %>"><%= s.email %></a>
       <span class="ng-topbar-item ng-topbar-item--right"><%= s.hours %></span>
     </div>

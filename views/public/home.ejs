@@ -80,14 +80,14 @@
         <div>
           <p class="ng-kicker"><%= t('label.productLines') %></p>
           <h2 class="ng-h2"><%= t('label.whatWeMake') %></h2>
-          <p class="ng-secintro">Six lines, one quality system. Everything below is produced or finished in our own plants in Qalyubia.</p>
+          <p class="ng-secintro"><%= t('intro.categories') %></p>
         </div>
         <a href="/products" class="ng-arrowlink"><%= t('cta.allProducts') %> →</a>
       </div>
       <% if (theme === 'editorial') { %>
         <ul class="ng-ed-list">
           <% categories.forEach(function(category, index){ %>
-            <li><a href="/products/<%= category.slug %>"><span class="ng-ed-num"><%= String(index + 1).padStart(2, '0') %></span><span class="ng-ed-name"><%= pick(category, "name") %></span><span class="ng-ed-tag"><%= category.tagline %></span><span class="ng-ed-count"><%= category.product_count %> products</span></a></li>
+            <li><a href="/products/<%= category.slug %>"><span class="ng-ed-num"><%= String(index + 1).padStart(2, '0') %></span><span class="ng-ed-name"><%= pick(category, "name") %></span><span class="ng-ed-tag"><%= category.tagline %></span><span class="ng-ed-count"><%= category.product_count %> <%= lang === 'ar' ? 'منتج' : 'products' %></span></a></li>
           <% }) %>
         </ul>
       <% } else { %>
@@ -98,7 +98,7 @@
               <span class="ng-catcard-body">
                 <span class="ng-catcard-name"><%= pick(category, "name") %></span>
                 <span class="ng-catcard-tag"><%= category.tagline %></span>
-                <span class="ng-catcard-meta"><%= category.product_count %> products</span>
+                <span class="ng-catcard-meta"><%= category.product_count %> <%= lang === 'ar' ? 'منتج' : 'products' %></span>
               </span>
             </a>
           <% }) %>
@@ -141,7 +141,7 @@
   <section class="ng-section">
     <div class="ng-wrap">
       <div class="ng-sechead">
-        <div><p class="ng-kicker"><%= t('label.posts') %></p><h2 class="ng-h2"><%= t('label.latestPosts') %></h2><p class="ng-secintro">Product guides, project notes and what we learn on site.</p></div>
+        <div><p class="ng-kicker"><%= t('label.posts') %></p><h2 class="ng-h2"><%= t('label.latestPosts') %></h2><p class="ng-secintro"><%= t('intro.posts') %></p></div>
         <a href="/blog" class="ng-arrowlink"><%= t('cta.allPosts') %> →</a>
       </div>
       <div class="ng-grid ng-grid--3">
