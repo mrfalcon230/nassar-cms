@@ -46,7 +46,7 @@ router.get('/', async (req, res, next) => {
              FROM categories c ORDER BY c.position, c.name`,
         );
         const featured = await all(
-            `SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.art AS category_art
+            `SELECT p.*, c.name AS category_name, c.name_ar AS category_name_ar, c.slug AS category_slug, c.art AS category_art
              FROM products p LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.published = 1 AND p.featured = 1 ORDER BY p.position LIMIT 3`,
         );
@@ -64,7 +64,7 @@ router.get('/products', async (req, res, next) => {
     try {
         const categories = await all('SELECT * FROM categories ORDER BY position, name');
         const products = await all(
-            `SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.art AS category_art
+            `SELECT p.*, c.name AS category_name, c.name_ar AS category_name_ar, c.slug AS category_slug, c.art AS category_art
              FROM products p LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.published = 1 ORDER BY p.position, p.name`,
         );
@@ -89,7 +89,7 @@ router.get('/products/:slug', async (req, res, next) => {
 router.get('/product/:slug', async (req, res, next) => {
     try {
         const product = await get(
-            `SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.art AS category_art
+            `SELECT p.*, c.name AS category_name, c.name_ar AS category_name_ar, c.slug AS category_slug, c.art AS category_art
              FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE p.slug = ?`,
             [req.params.slug],
         );
