@@ -29,7 +29,7 @@
     <div class="ng-ind-foot-grid">
       <div>
         <p class="ng-ind-foot-name"><%= s.site_name %></p>
-        <p class="ng-ind-foot-line"><%= s.site_description %></p>
+        <p class="ng-ind-foot-line"><%= pick(s, 'site_description') %></p>
         <p class="ng-ind-foot-contact"><%= s.phone %> · <%= s.email %></p>
       </div>
       <div>
@@ -83,7 +83,7 @@
           </svg>
           <span class="ng-logo-words"><strong>NASSAR</strong><em>GROUP</em></span>
         </span>
-        <p class="ng-footer-text"><%= s.site_description %></p>
+        <p class="ng-footer-text"><%= pick(s, 'site_description') %></p>
       </div>
       <div>
         <p class="ng-footer-head"><%= t('label.company') %></p>

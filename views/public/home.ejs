@@ -5,8 +5,8 @@
   <section class="ng-ed-hero">
     <div class="ng-wrap">
       <p class="ng-kicker"><%= t('label.since') %></p>
-      <h1 class="ng-ed-title"><%= s.tagline %>.</h1>
-      <p class="ng-ed-lede"><%= s.site_description %></p>
+      <h1 class="ng-ed-title"><%= pick(s, 'tagline') %>.</h1>
+      <p class="ng-ed-lede"><%= pick(s, 'site_description') %></p>
       <%- include('partials/hero-media') %>
       <div class="ng-ed-meta">
         <span><%= categories.length %> <%= t('label.lines') %></span>
@@ -19,8 +19,8 @@
   <section class="ng-ind-hero">
     <div class="ng-wrap">
       <p class="ng-ind-eyebrow">EST. 1971 — WIRE · MESH · FASTENERS</p>
-      <h1 class="ng-ind-title"><%= s.tagline %></h1>
-      <p class="ng-ind-lede"><%= s.site_description %></p>
+      <h1 class="ng-ind-title"><%= pick(s, 'tagline') %></h1>
+      <p class="ng-ind-lede"><%= pick(s, 'site_description') %></p>
       <div class="ng-ind-cta">
         <a href="/products" class="ng-btn ng-btn--orange"><%= t('cta.products') %></a>
         <a href="/contact" class="ng-btn ng-btn--ghost-light"><%= t('cta.quote') %></a>
@@ -38,8 +38,8 @@
 <% } else if (theme === 'minimal') { %>
   <section class="ng-min-hero">
     <div class="ng-wrap">
-      <h1 class="ng-min-title"><%= s.tagline %>.</h1>
-      <p class="ng-min-lede"><%= s.site_description %></p>
+      <h1 class="ng-min-title"><%= pick(s, 'tagline') %>.</h1>
+      <p class="ng-min-lede"><%= pick(s, 'site_description') %></p>
       <%- include('partials/hero-media') %>
       <div class="ng-min-links"><a href="/products"><%= t('cta.allProducts') %></a><a href="/blog"><%= t('label.posts') %></a><a href="/contact"><%= t('label.contactTitle') %></a></div>
     </div>
@@ -50,8 +50,8 @@
     <div class="ng-wrap ng-hero-inner">
       <div class="ng-hero-copy">
         <p class="ng-kicker ng-kicker--light"><%= t('label.since') %></p>
-        <h1 class="ng-hero-title"><%= s.tagline %>.</h1>
-        <p class="ng-hero-text"><%= s.site_description %></p>
+        <h1 class="ng-hero-title"><%= pick(s, 'tagline') %>.</h1>
+        <p class="ng-hero-text"><%= pick(s, 'site_description') %></p>
         <div class="ng-hero-actions">
           <a href="/products" class="ng-btn ng-btn--orange"><%= t('cta.explore') %> →</a>
           <a href="/p/about" class="ng-btn ng-btn--ghost-light"><%= t('cta.about') %></a>

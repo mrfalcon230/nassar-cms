@@ -830,6 +830,11 @@ const SETTING_FIELDS = [
     ['hero_poster', 'Hero video poster (media ID)'],
     ['hero_slides', 'Hero slides (media IDs or image URLs, comma separated)'],
     ['hero_animation', 'Hero animation (kenburns or fade)'],
+    ['site_name_ar', 'Site name (Arabic)'],
+    ['tagline_ar', 'Tagline (Arabic)'],
+    ['site_description_ar', 'Short description (Arabic)'],
+    ['footer_note_ar', 'Footer note (Arabic)'],
+    ['quote_notice_ar', 'Quote page notice (Arabic)'],
 ];
 
 const THEME_FIELD = 'theme';

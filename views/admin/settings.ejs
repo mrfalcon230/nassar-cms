@@ -28,6 +28,15 @@
     </div>
   </section>
   <section class="ad-card">
+    <h2>Arabic copy</h2>
+    <p class="ad-muted">These replace the English wording when a visitor switches the site to Arabic.</p>
+    <div class="ad-grid ad-grid--2">
+      <% fields.slice(19).forEach(function(field){ %>
+        <label class="ad-field"><span><%= field[1] %></span><input name="<%= field[0] %>" value="<%= current[field[0]] || '' %>" dir="rtl"></label>
+      <% }) %>
+    </div>
+  </section>
+  <section class="ad-card">
     <h2>Theme</h2>
     <p class="ad-muted">Each theme changes the header, the home page section order, the product cards and the footer across the whole site.</p>
     <div class="ad-theme-grid">
