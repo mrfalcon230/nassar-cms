@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> — <%= s.site_name %> admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/css/admin.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="ad-body">
+<div class="ad-shell">
+  <aside class="ad-side" data-side>
+    <div class="ad-brand">
+      <span class="ad-brand-mark">NG</span>
+      <span class="ad-brand-text"><strong><%= s.site_name %></strong><small>Content manager</small></span>
+    </div>
+    <nav class="ad-nav" aria-label="Admin">
+      <a href="/admin" class="<%= section === 'dashboard' || section === '' ? 'is-on' : '' %>">Dashboard</a>
+      <a href="/admin/products" class="<%= section === 'products' ? 'is-on' : '' %>">Products</a>
+      <a href="/admin/categories" class="<%= section === 'categories' ? 'is-on' : '' %>">Categories</a>
+      <a href="/admin/posts" class="<%= section === 'posts' ? 'is-on' : '' %>">Blog</a>
+      <a href="/admin/pages" class="<%= section === 'pages' ? 'is-on' : '' %>">Pages</a>
+      <a href="/admin/media" class="<%= section === 'media' ? 'is-on' : '' %>">Media</a>
+      <a href="/admin/quotes" class="<%= section === 'quotes' ? 'is-on' : '' %>">Requests</a>
+      <% if (admin && (admin.role === 'admin')) { %>
+        <a href="/admin/navigation" class="<%= section === 'navigation' ? 'is-on' : '' %>">Navigation</a>
+        <a href="/admin/settings" class="<%= section === 'settings' ? 'is-on' : '' %>">Settings</a>
+        <a href="/admin/users" class="<%= section === 'users' ? 'is-on' : '' %>">Users</a>
+      <% } %>
+    </nav>
+    <div class="ad-side-foot">
+      <a href="/" target="_blank" rel="noopener">View site ↗</a>
+      <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button type="submit" class="ad-linkbtn">Sign out</button></form>
+    </div>
+  </aside>
+  <div class="ad-main">
+    <header class="ad-top">
+      <button type="button" class="ad-burger" data-side-toggle aria-label="Menu">☰</button>
+      <div class="ad-top-title"><%= title %></div>
+      <div class="ad-top-user"><%= admin ? admin.name : '' %> <span class="ad-role"><%= admin ? admin.role : '' %></span></div>
+    </header>
+    <% if (flash) { %><div class="ad-flash ad-flash--<%= flash.type %>"><%= flash.message %></div><% } %>
+    <main class="ad-content">

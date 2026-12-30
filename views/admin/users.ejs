@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<div class="ad-toolbar">
+  <p class="ad-muted">Roles: <strong>admin</strong> everything · <strong>editor</strong> content only · <strong>viewer</strong> dashboard only.</p>
+  <a class="ad-btn ad-btn--primary" href="/admin/users/new">New user</a>
+</div>
+<div class="ad-card">
+  <table class="ad-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last sign-in</th><th class="ad-right">Actions</th></tr></thead>
+    <tbody>
+      <% users.forEach(function(user){ %>
+        <tr>
+          <td data-label="Name"><a href="/admin/users/<%= user.id %>/edit"><strong><%= user.name %></strong></a></td>
+          <td data-label="Email"><%= user.email %></td>
+          <td data-label="Role"><span class="ad-badge"><%= user.role %></span></td>
+          <td data-label="Status"><%= user.active ? 'active' : 'disabled' %></td>
+          <td data-label="Last sign-in"><%= user.last_login_at ? h.fmtDate(user.last_login_at, true) : '—' %></td>
+          <td data-label="Actions" class="ad-right">
+            <a class="ad-btn ad-btn--sm" href="/admin/users/<%= user.id %>/edit">Edit</a>
+            <form method="post" action="/admin/users/<%= user.id %>/delete" class="ad-inline" onsubmit="return confirm('Delete this user?');">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="ad-btn ad-btn--sm ad-btn--danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/foot') %>

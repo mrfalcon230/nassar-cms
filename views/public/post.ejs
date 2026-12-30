@@ -1,0 +1,42 @@
+<%- include('partials/head', { seoTitle: post.seo_title || (post.title + ' — ' + s.site_name), seoDescription: post.seo_description || post.excerpt }) %>
+<%- include('partials/header') %>
+<main>
+  <article class="ng-article">
+    <div class="ng-wrap ng-article-head">
+      <nav class="ng-crumb" aria-label="Breadcrumb"><a href="/blog">Blog</a><span class="ng-crumb-sep">/</span><span><%= post.title %></span></nav>
+      <p class="ng-kicker"><%= h.fmtDate(post.published_at || post.created_at) %></p>
+      <h1 class="ng-h1"><%= post.title %></h1>
+      <p class="ng-lede"><%= post.excerpt %></p>
+      <% if (postTags.length) { %>
+        <p class="ng-tags"><% postTags.forEach(function(t){ %><a class="ng-chip" href="/blog/tag/<%= t.slug %>"><%= t.name %></a><% }) %></p>
+      <% } %>
+    </div>
+    <% if (post.cover_image) { %>
+      <div class="ng-wrap"><figure class="ng-article-cover"><img src="/media/<%= post.cover_image %>" alt="<%= post.title %>"></figure></div>
+    <% } %>
+    <div class="ng-wrap ng-article-body">
+      <%- post.body %>
+    </div>
+  </article>
+  <% if (related.length) { %>
+  <section class="ng-section ng-section--cream">
+    <div class="ng-wrap">
+      <div class="ng-sechead"><div><p class="ng-kicker">Keep reading</p><h2 class="ng-h2">More from the blog</h2></div></div>
+      <div class="ng-grid ng-grid--3">
+        <% related.forEach(function(item){ %>
+          <article class="ng-card ng-postcard">
+            <a href="/blog/<%= item.slug %>" class="ng-postcard-link">
+              <span class="ng-postcard-body">
+                <span class="ng-role"><%= h.fmtDate(item.published_at || item.created_at) %></span>
+                <span class="ng-postcard-title"><%= item.title %></span>
+                <span class="ng-postcard-excerpt"><%= item.excerpt %></span>
+              </span>
+            </a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

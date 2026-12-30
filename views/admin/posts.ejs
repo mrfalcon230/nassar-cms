@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<div class="ad-toolbar">
+  <div class="ad-tabs">
+    <a href="/admin/posts" class="<%= !status ? 'is-on' : '' %>">All</a>
+    <a href="/admin/posts?status=published" class="<%= status === 'published' ? 'is-on' : '' %>">Published</a>
+    <a href="/admin/posts?status=draft" class="<%= status === 'draft' ? 'is-on' : '' %>">Drafts</a>
+    <a href="/admin/posts?status=scheduled" class="<%= status === 'scheduled' ? 'is-on' : '' %>">Scheduled</a>
+  </div>
+  <a class="ad-btn ad-btn--primary" href="/admin/posts/new">New post</a>
+</div>
+<div class="ad-card">
+  <table class="ad-table">
+    <thead><tr><th>Title</th><th>Status</th><th>Published</th><th>Updated</th><th class="ad-right">Actions</th></tr></thead>
+    <tbody>
+      <% posts.forEach(function(post){ %>
+        <tr>
+          <td data-label="Title"><a href="/admin/posts/<%= post.id %>/edit"><strong><%= post.title %></strong></a><div class="ad-muted ad-small">/blog/<%= post.slug %></div></td>
+          <td data-label="Status"><span class="ad-badge ad-badge--<%= post.status %>"><%= post.status %></span></td>
+          <td data-label="Published"><%= post.published_at ? h.fmtDate(post.published_at, true) : '—' %></td>
+          <td data-label="Updated"><%= h.fmtDate(post.updated_at, true) %></td>
+          <td data-label="Actions" class="ad-right">
+            <a class="ad-btn ad-btn--sm" href="/blog/<%= post.slug %>" target="_blank" rel="noopener">View</a>
+            <a class="ad-btn ad-btn--sm" href="/admin/posts/<%= post.id %>/edit">Edit</a>
+            <form method="post" action="/admin/posts/<%= post.id %>/delete" class="ad-inline" onsubmit="return confirm('Delete this post?');">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="ad-btn ad-btn--sm ad-btn--danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% if (!posts.length) { %><p class="ad-muted">No posts here yet. <a href="/admin/posts/new">Write the first one</a>.</p><% } %>
+</div>
+<%- include('partials/foot') %>

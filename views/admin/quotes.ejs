@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<div class="ad-toolbar">
+  <div class="ad-tabs">
+    <a href="/admin/quotes" class="<%= !status ? 'is-on' : '' %>">All</a>
+    <a href="/admin/quotes?status=new" class="<%= status === 'new' ? 'is-on' : '' %>">New</a>
+    <a href="/admin/quotes?status=contacted" class="<%= status === 'contacted' ? 'is-on' : '' %>">Contacted</a>
+    <a href="/admin/quotes?status=won" class="<%= status === 'won' ? 'is-on' : '' %>">Won</a>
+    <a href="/admin/quotes?status=lost" class="<%= status === 'lost' ? 'is-on' : '' %>">Lost</a>
+  </div>
+  <span class="ad-muted ad-small"><% counts.forEach(function(row){ %><%= row.status %>: <%= row.c %> · <% }) %></span>
+</div>
+<div class="ad-card">
+  <table class="ad-table">
+    <thead><tr><th>Ref</th><th>Who</th><th>Type</th><th>Status</th><th>When</th><th class="ad-right">Actions</th></tr></thead>
+    <tbody>
+      <% quotes.forEach(function(quote){ %>
+        <tr>
+          <td data-label="Ref"><a href="/admin/quotes/<%= quote.id %>"><strong><%= quote.ref %></strong></a></td>
+          <td data-label="Who"><%= quote.name %><div class="ad-muted ad-small"><%= quote.company || quote.email %></div></td>
+          <td data-label="Type"><%= quote.kind === 'contact' ? 'Enquiry' : 'Quote' %></td>
+          <td data-label="Status"><span class="ad-badge ad-badge--<%= quote.status %>"><%= quote.status %></span></td>
+          <td data-label="When"><%= h.fmtDate(quote.created_at, true) %></td>
+          <td data-label="Actions" class="ad-right"><a class="ad-btn ad-btn--sm" href="/admin/quotes/<%= quote.id %>">Open</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% if (!quotes.length) { %><p class="ad-muted">No requests yet.</p><% } %>
+</div>
+<%- include('partials/foot') %>

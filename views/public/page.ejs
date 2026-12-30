@@ -1,0 +1,14 @@
+<%- include('partials/head', { seoTitle: page.seo_title || (page.title + ' — ' + s.site_name), seoDescription: page.seo_description }) %>
+<%- include('partials/header') %>
+<main>
+  <div class="ng-pagehead">
+    <p class="ng-kicker"><%= s.site_name %></p>
+    <h1 class="ng-h1"><%= page.title %></h1>
+  </div>
+  <section class="ng-section">
+    <div class="ng-wrap ng-page-body">
+      <%- page.body %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,1002 @@
+{
+  "company": {
+    "name": "Nassar Group",
+    "legal": "Nassar Group for Wire & Steel Manufacturing",
+    "since": 1971,
+    "line": "Built for strength",
+    "promise": "Wire, mesh, fasteners and welding consumables made in Egypt for construction and industry.",
+    "hotline": "19 000",
+    "phone": "+20 2 4476 1200",
+    "email": "info@nassar-wire.com",
+    "sales": "sales@nassar-wire.com",
+    "address": "Industrial Zone, Kafr Salem, Qanater El Khayreya, Qalyubia, Egypt",
+    "hours": "Sun to Thu, 8:00 – 17:00"
+  },
+  "stats": [
+    {
+      "value": "55+",
+      "label": "Years in wire"
+    },
+    {
+      "value": "6",
+      "label": "Product lines"
+    },
+    {
+      "value": "30+",
+      "label": "Export markets"
+    },
+    {
+      "value": "1,000+",
+      "label": "Industrial clients"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "wire",
+      "name": "Wire products",
+      "short": "Wire",
+      "tagline": "Drawn, annealed and galvanized",
+      "blurb": "Low and high carbon wire drawn in our own mills, annealed and coated for construction, fencing and further processing.",
+      "art": "wire"
+    },
+    {
+      "slug": "steel-wool",
+      "name": "Steel wool and powder",
+      "short": "Wool",
+      "tagline": "Abrasive wool and chopped fiber",
+      "blurb": "Steel wool rolls for surface preparation and chopped wool used in concrete and friction materials.",
+      "art": "wool"
+    },
+    {
+      "slug": "steel-fibers",
+      "name": "Concrete steel fibers",
+      "short": "Fibers",
+      "tagline": "Reinforcement for concrete",
+      "blurb": "End-hooked and corrugated steel fibers that control cracking and raise the toughness of industrial floors.",
+      "art": "fiber"
+    },
+    {
+      "slug": "fasteners",
+      "name": "Nails and screws",
+      "short": "Fasteners",
+      "tagline": "Nails, screws, bolts and nuts",
+      "blurb": "Collated nails, drywall and self-drilling screws, plus hex bolts and nuts from grade 4.6 to 10.9.",
+      "art": "fastener"
+    },
+    {
+      "slug": "welding",
+      "name": "Welding electrodes",
+      "short": "Welding",
+      "tagline": "Electrodes and MIG wire",
+      "blurb": "Rutile electrodes and copper-coated MIG wire, packed for site work and workshop production lines.",
+      "art": "weld"
+    },
+    {
+      "slug": "mesh",
+      "name": "Metal mesh",
+      "short": "Mesh",
+      "tagline": "Expanded and architectural",
+      "blurb": "Expanded metal, ceilings, facade cladding and brick reinforcement, in standard sheets or cut to order.",
+      "art": "mesh"
+    }
+  ],
+  "products": [
+    {
+      "slug": "drawn-wire",
+      "name": "Drawn wire, high and low carbon",
+      "category": "wire",
+      "blurb": "Wire drawn from wire rod to the final gauge in one pass-controlled line, in low carbon for forming and high carbon for springs and prestressing.",
+      "specs": [
+        {
+          "label": "Diameter",
+          "value": "0.6 – 12.0 mm"
+        },
+        {
+          "label": "Carbon",
+          "value": "Low carbon (0.06 – 0.25%) or high carbon (0.45 – 0.8%)"
+        },
+        {
+          "label": "Finish",
+          "value": "Bright, annealed or phosphated"
+        },
+        {
+          "label": "Packing",
+          "value": "Coils of 100 – 1,000 kg"
+        }
+      ]
+    },
+    {
+      "slug": "black-annealed-wire",
+      "name": "Black annealed wire",
+      "category": "wire",
+      "blurb": "Soft black wire used for tying reinforcement, baling and general binding, annealed to keep it workable on site.",
+      "specs": [
+        {
+          "label": "Diameter",
+          "value": "1.0 – 5.0 mm"
+        },
+        {
+          "label": "Tensile strength",
+          "value": "350 – 550 N/mm²"
+        },
+        {
+          "label": "Coil weight",
+          "value": "25 kg or 50 kg"
+        },
+        {
+          "label": "Use",
+          "value": "Rebar tying, baling, binding"
+        }
+      ]
+    },
+    {
+      "slug": "galvanized-wire",
+      "name": "Galvanized wire",
+      "category": "wire",
+      "blurb": "Electro or hot-dip galvanized wire with a zinc layer built for outdoor service, from fine binding wire to heavy gauges.",
+      "specs": [
+        {
+          "label": "Diameter",
+          "value": "0.7 – 6.0 mm"
+        },
+        {
+          "label": "Zinc coating",
+          "value": "Electro 20 – 40 g/m², hot dip 60 – 260 g/m²"
+        },
+        {
+          "label": "Tensile strength",
+          "value": "350 – 700 N/mm²"
+        },
+        {
+          "label": "Coil weight",
+          "value": "25 kg, 50 kg or 100 kg"
+        }
+      ]
+    },
+    {
+      "slug": "barbed-wire",
+      "name": "Barbed wire",
+      "category": "wire",
+      "blurb": "Two-strand barbed wire for boundary and agricultural fencing, with barbs spaced to your specification.",
+      "specs": [
+        {
+          "label": "Base wire",
+          "value": "Galvanized or black annealed"
+        },
+        {
+          "label": "Barb spacing",
+          "value": "75 – 150 mm"
+        },
+        {
+          "label": "Roll length",
+          "value": "200 – 500 m"
+        },
+        {
+          "label": "Packing",
+          "value": "Rolls on pallets"
+        }
+      ]
+    },
+    {
+      "slug": "chain-link",
+      "name": "Chain link mesh",
+      "category": "wire",
+      "blurb": "Woven diamond mesh for fencing and enclosures, galvanized or PVC coated for longer service outdoors.",
+      "specs": [
+        {
+          "label": "Mesh opening",
+          "value": "25 – 75 mm"
+        },
+        {
+          "label": "Wire diameter",
+          "value": "1.8 – 4.0 mm"
+        },
+        {
+          "label": "Coating",
+          "value": "Galvanized or PVC on galvanized core"
+        },
+        {
+          "label": "Roll size",
+          "value": "Height 1 – 4 m, length 10 – 25 m"
+        }
+      ]
+    },
+    {
+      "slug": "chain-link-fencing",
+      "name": "Chain link fencing system",
+      "category": "wire",
+      "blurb": "Complete fencing package: mesh, posts, rails and tension fittings, supplied together so the site does not chase parts.",
+      "specs": [
+        {
+          "label": "Post spacing",
+          "value": "2.5 – 3.0 m"
+        },
+        {
+          "label": "Post finish",
+          "value": "Hot dip galvanized or powder coated"
+        },
+        {
+          "label": "Heights",
+          "value": "1.0 – 4.0 m"
+        },
+        {
+          "label": "Options",
+          "value": "Barbed top, gates, concertina brackets"
+        }
+      ]
+    },
+    {
+      "slug": "steel-wool",
+      "name": "Steel wool rolls",
+      "category": "steel-wool",
+      "blurb": "Abrasive wool graded from coarse to fine for surface preparation, cleaning and polishing in workshops and maintenance.",
+      "specs": [
+        {
+          "label": "Grades",
+          "value": "0 (coarse) to 0000 (fine)"
+        },
+        {
+          "label": "Roll weight",
+          "value": "200 g, 500 g or 1 kg"
+        },
+        {
+          "label": "Packing",
+          "value": "Cartons of 12 or 24 rolls"
+        },
+        {
+          "label": "Use",
+          "value": "Surface prep, cleaning, polishing"
+        }
+      ]
+    },
+    {
+      "slug": "chopped-steel-wool",
+      "name": "Chopped steel wool fiber",
+      "category": "steel-wool",
+      "blurb": "Short wool fibers used in concrete mixes, friction products and as a filler where a steel wool texture is needed.",
+      "specs": [
+        {
+          "label": "Fiber length",
+          "value": "5 – 30 mm"
+        },
+        {
+          "label": "Bulk density",
+          "value": "On request"
+        },
+        {
+          "label": "Packing",
+          "value": "Bags of 10 – 25 kg"
+        },
+        {
+          "label": "Use",
+          "value": "Concrete mixes, friction materials"
+        }
+      ]
+    },
+    {
+      "slug": "end-hooked-fiber",
+      "name": "End-hooked steel fiber",
+      "category": "steel-fibers",
+      "blurb": "Cold drawn wire fiber with hooked ends that anchor in the concrete and carry load across a crack.",
+      "specs": [
+        {
+          "label": "Length",
+          "value": "30 – 60 mm"
+        },
+        {
+          "label": "Wire diameter",
+          "value": "0.5 – 1.0 mm"
+        },
+        {
+          "label": "Tensile strength",
+          "value": "1,100 – 1,800 N/mm²"
+        },
+        {
+          "label": "Dosage",
+          "value": "15 – 45 kg/m³ of concrete"
+        }
+      ]
+    },
+    {
+      "slug": "corrugated-round-fiber",
+      "name": "Corrugated round fiber",
+      "category": "steel-fibers",
+      "blurb": "Round wire with a corrugated profile for a mechanical bond through the full length of the fiber.",
+      "specs": [
+        {
+          "label": "Length",
+          "value": "25 – 50 mm"
+        },
+        {
+          "label": "Wire diameter",
+          "value": "0.5 – 0.8 mm"
+        },
+        {
+          "label": "Profile",
+          "value": "Corrugated round"
+        },
+        {
+          "label": "Packing",
+          "value": "20 kg bags, soluble glue bundles"
+        }
+      ]
+    },
+    {
+      "slug": "corrugated-segment-fiber",
+      "name": "Corrugated segment fiber",
+      "category": "steel-fibers",
+      "blurb": "Flat segment fiber for slabs and toppings where a lower dosage is enough to control plastic shrinkage cracks.",
+      "specs": [
+        {
+          "label": "Length",
+          "value": "20 – 40 mm"
+        },
+        {
+          "label": "Section",
+          "value": "Flat segment, corrugated"
+        },
+        {
+          "label": "Dosage",
+          "value": "10 – 30 kg/m³"
+        },
+        {
+          "label": "Packing",
+          "value": "20 kg bags"
+        }
+      ]
+    },
+    {
+      "slug": "common-nails",
+      "name": "Common nails",
+      "category": "fasteners",
+      "blurb": "General purpose round nails for timber framing and site work, bright or galvanized.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "1\" – 6\""
+        },
+        {
+          "label": "Finish",
+          "value": "Bright or electro galvanized"
+        },
+        {
+          "label": "Packing",
+          "value": "1 kg, 5 kg and 25 kg cartons"
+        },
+        {
+          "label": "Head",
+          "value": "Flat round"
+        }
+      ]
+    },
+    {
+      "slug": "concrete-nails",
+      "name": "Concrete nails",
+      "category": "fasteners",
+      "blurb": "Hardened nails that drive into concrete and masonry without a plug, for fixing timber battens and trunking.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "1\" – 4\""
+        },
+        {
+          "label": "Hardness",
+          "value": "Heat treated, high carbon"
+        },
+        {
+          "label": "Shank",
+          "value": "Fluted"
+        },
+        {
+          "label": "Packing",
+          "value": "Boxes of 100 – 5,000"
+        }
+      ]
+    },
+    {
+      "slug": "coil-nails",
+      "name": "Coil nails",
+      "category": "fasteners",
+      "blurb": "Collated nails for pneumatic framing and sheathing tools, with a smooth or ring shank.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "45 – 90 mm"
+        },
+        {
+          "label": "Shank",
+          "value": "Smooth, ring or screw"
+        },
+        {
+          "label": "Collation",
+          "value": "Wire or plastic, 15° and 16°"
+        },
+        {
+          "label": "Packing",
+          "value": "Cartons of 3,000 – 5,000"
+        }
+      ]
+    },
+    {
+      "slug": "drywall-screws",
+      "name": "Drywall screws",
+      "category": "fasteners",
+      "blurb": "Black phosphated screws for fixing plasterboard to metal studs or timber, with a fine or coarse thread.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "13 – 75 mm"
+        },
+        {
+          "label": "Thread",
+          "value": "Fine (metal stud) or coarse (timber)"
+        },
+        {
+          "label": "Head",
+          "value": "Bugle, Phillips"
+        },
+        {
+          "label": "Packing",
+          "value": "Boxes of 1,000"
+        }
+      ]
+    },
+    {
+      "slug": "chipboard-screws",
+      "name": "Chipboard screws",
+      "category": "fasteners",
+      "blurb": "Countersunk wood screws for particle board and furniture assembly, zinc plated.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "3.0 × 12 mm to 6.0 × 100 mm"
+        },
+        {
+          "label": "Head",
+          "value": "Countersunk, Phillips or Pozi"
+        },
+        {
+          "label": "Coating",
+          "value": "Zinc plated"
+        },
+        {
+          "label": "Packing",
+          "value": "Boxes of 200 – 1,000"
+        }
+      ]
+    },
+    {
+      "slug": "self-drilling-screws",
+      "name": "Self-drilling screws",
+      "category": "fasteners",
+      "blurb": "Screws with a drill point that cut their own hole through steel sheet, for cladding, purlins and light framing.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "12 – 150 mm"
+        },
+        {
+          "label": "Drill point",
+          "value": "No. 1 to No. 5"
+        },
+        {
+          "label": "Heads",
+          "value": "Hex washer, pan, countersunk"
+        },
+        {
+          "label": "Coating",
+          "value": "Zinc or ruspert"
+        }
+      ]
+    },
+    {
+      "slug": "hex-bolts",
+      "name": "Hex bolts, grade 4.6 to 10.9",
+      "category": "fasteners",
+      "blurb": "Hot forged hex head bolts in the common property classes, plain or hot dip galvanized for structural work.",
+      "specs": [
+        {
+          "label": "Grades",
+          "value": "4.6, 4.8, 8.8, 10.9"
+        },
+        {
+          "label": "Sizes",
+          "value": "M6 – M36"
+        },
+        {
+          "label": "Length",
+          "value": "20 – 300 mm"
+        },
+        {
+          "label": "Finish",
+          "value": "Plain, zinc plated or hot dip galvanized"
+        }
+      ]
+    },
+    {
+      "slug": "hex-flange-bolts",
+      "name": "Hex flange bolts",
+      "category": "fasteners",
+      "blurb": "Bolts with an integrated washer face, for faster assembly where a separate washer would slow the line down.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "M6 – M20"
+        },
+        {
+          "label": "Grade",
+          "value": "8.8 and 10.9"
+        },
+        {
+          "label": "Finish",
+          "value": "Zinc plated or geomet"
+        },
+        {
+          "label": "Standard",
+          "value": "DIN 6921 / 6922"
+        }
+      ]
+    },
+    {
+      "slug": "carriage-bolts",
+      "name": "Carriage bolts",
+      "category": "fasteners",
+      "blurb": "Domed head bolts with a square neck that grips the timber so one side can be tightened without a second wrench.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "M6 – M20"
+        },
+        {
+          "label": "Length",
+          "value": "25 – 200 mm"
+        },
+        {
+          "label": "Neck",
+          "value": "Square, DIN 603"
+        },
+        {
+          "label": "Finish",
+          "value": "Zinc plated or hot dip galvanized"
+        }
+      ]
+    },
+    {
+      "slug": "nuts",
+      "name": "Hex nuts and lock nuts",
+      "category": "fasteners",
+      "blurb": "Hex nuts in the matching grades, plus nylon insert lock nuts that hold under vibration.",
+      "specs": [
+        {
+          "label": "Sizes",
+          "value": "M6 – M36"
+        },
+        {
+          "label": "Grades",
+          "value": "8 and 10"
+        },
+        {
+          "label": "Types",
+          "value": "Plain hex, flange, nylon insert"
+        },
+        {
+          "label": "Standard",
+          "value": "DIN 934 / 985 / 6923"
+        }
+      ]
+    },
+    {
+      "slug": "rutile-electrodes",
+      "name": "Rutile welding electrodes E6013",
+      "category": "welding",
+      "blurb": "General purpose rutile electrode with a stable arc and easy slag removal, for mild steel work from sheet to plate.",
+      "specs": [
+        {
+          "label": "Class",
+          "value": "AWS A5.1 E6013"
+        },
+        {
+          "label": "Diameters",
+          "value": "2.5, 3.2, 4.0 mm"
+        },
+        {
+          "label": "Current",
+          "value": "AC or DC"
+        },
+        {
+          "label": "Packing",
+          "value": "5 kg vacuum packs, 20 kg cartons"
+        }
+      ]
+    },
+    {
+      "slug": "co2-welding-wire",
+      "name": "CO2 MIG welding wire",
+      "category": "welding",
+      "blurb": "Copper-coated solid wire for MIG and MAG welding, wound on spools that run clean through the feeder.",
+      "specs": [
+        {
+          "label": "Class",
+          "value": "ER70S-6"
+        },
+        {
+          "label": "Diameters",
+          "value": "0.8, 0.9, 1.0, 1.2 mm"
+        },
+        {
+          "label": "Spools",
+          "value": "5 kg, 15 kg and 250 kg drums"
+        },
+        {
+          "label": "Coating",
+          "value": "Copper, controlled layer"
+        }
+      ]
+    },
+    {
+      "slug": "expanded-metal",
+      "name": "Expanded metal mesh",
+      "category": "mesh",
+      "blurb": "Mesh pressed from a single sheet, so the strands cannot unravel. Used for guards, walkways, shelving and filters.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Galvanized or cold rolled steel"
+        },
+        {
+          "label": "Thickness",
+          "value": "0.5 – 3.0 mm"
+        },
+        {
+          "label": "Sheet size",
+          "value": "1 × 2 m, 1.25 × 2.5 m"
+        },
+        {
+          "label": "Pattern",
+          "value": "Standard diamond, custom strand widths"
+        }
+      ]
+    },
+    {
+      "slug": "decorative-expanded-mesh",
+      "name": "Decorative expanded mesh",
+      "category": "mesh",
+      "blurb": "Mesh with patterned openings for interior and signage work, where the surface is meant to be seen.",
+      "specs": [
+        {
+          "label": "Materials",
+          "value": "Steel, aluminum, weathering steel"
+        },
+        {
+          "label": "Finishes",
+          "value": "Powder coated, anodized, mill finish"
+        },
+        {
+          "label": "Thickness",
+          "value": "0.6 – 3.0 mm"
+        },
+        {
+          "label": "Cutting",
+          "value": "Sheets or laser cut panels"
+        }
+      ]
+    },
+    {
+      "slug": "expanded-ceiling",
+      "name": "Expanded metal ceiling",
+      "category": "mesh",
+      "blurb": "Ceiling panels and suspension frames for industrial interiors, parking levels and service corridors.",
+      "specs": [
+        {
+          "label": "Panel size",
+          "value": "600 × 600 mm, 600 × 1200 mm"
+        },
+        {
+          "label": "Material",
+          "value": "Galvanized steel or aluminum"
+        },
+        {
+          "label": "System",
+          "value": "Lay-in T-grid or hook-on"
+        },
+        {
+          "label": "Finish",
+          "value": "Mill, powder coated or anodized"
+        }
+      ]
+    },
+    {
+      "slug": "expanded-cladding",
+      "name": "Expanded cladding facade",
+      "category": "mesh",
+      "blurb": "Facade panels that shade the envelope and hide services while letting air and light through.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Galvanized steel, aluminum, corten"
+        },
+        {
+          "label": "Thickness",
+          "value": "Steel 0.6 – 3.0 mm, aluminum 1.0 – 5.0 mm"
+        },
+        {
+          "label": "Fixing",
+          "value": "Cassette, hook-on or bracket frame"
+        },
+        {
+          "label": "Shading",
+          "value": "Open area set by strand width and pitch"
+        }
+      ]
+    },
+    {
+      "slug": "angel-bead",
+      "name": "Angel bead corner profile",
+      "category": "mesh",
+      "blurb": "Galvanized corner bead that protects plasterboard and plaster edges, with a mesh wing that keys into the finish.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Galvanized steel"
+        },
+        {
+          "label": "Width",
+          "value": "1.4 mm wing, 3 m lengths"
+        },
+        {
+          "label": "Mesh",
+          "value": "SWD 13 mm, LWS 28 mm"
+        },
+        {
+          "label": "Packing",
+          "value": "50 pieces per carton"
+        }
+      ]
+    },
+    {
+      "slug": "brick-mesh",
+      "name": "Brick mesh reinforcement",
+      "category": "mesh",
+      "blurb": "Rolled mesh laid in the mortar bed to control cracking between dissimilar materials and at openings.",
+      "specs": [
+        {
+          "label": "Width",
+          "value": "150 – 300 mm"
+        },
+        {
+          "label": "Roll length",
+          "value": "30 m"
+        },
+        {
+          "label": "Material",
+          "value": "Galvanized steel"
+        },
+        {
+          "label": "Use",
+          "value": "Mortar bed, blockwork joints"
+        }
+      ]
+    },
+    {
+      "slug": "cavity-brick-anchors",
+      "name": "Cavity brick anchors",
+      "category": "mesh",
+      "blurb": "Stainless anchors that tie a facing brick leaf back to the structural wall across a cavity.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Stainless steel 304 / 316"
+        },
+        {
+          "label": "Cavity width",
+          "value": "50 – 150 mm"
+        },
+        {
+          "label": "Density",
+          "value": "2.5 – 4.5 anchors per m²"
+        },
+        {
+          "label": "Packing",
+          "value": "Boxes of 100"
+        }
+      ]
+    }
+  ],
+  "values": [
+    {
+      "title": "Excellence",
+      "body": "We set the bar high on purpose and keep raising it: tighter tolerances, cleaner coils, fewer rejects on your line."
+    },
+    {
+      "title": "Integrity",
+      "body": "We quote what we can deliver and we tell you when a mill date moves. What is written on the order is what ships."
+    },
+    {
+      "title": "Unity",
+      "body": "Sales, production and lab work as one team, so a change on your drawing reaches the drawing bench the same day."
+    },
+    {
+      "title": "Quality",
+      "body": "Every batch is tested before it is packed: gauge, tensile strength, zinc weight and coating adhesion."
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1971",
+      "text": "A single drawing bench in Qalyubia starts producing black annealed wire for construction."
+    },
+    {
+      "year": "1986",
+      "text": "Nail production is added, and the first galvanizing line is installed."
+    },
+    {
+      "year": "1999",
+      "text": "Welding electrodes and steel wool join the product range."
+    },
+    {
+      "year": "2008",
+      "text": "Expanded metal and architectural mesh open a new line for facades and ceilings."
+    },
+    {
+      "year": "2016",
+      "text": "Export desk set up for North Africa and the Gulf; first shipments to East Africa."
+    },
+    {
+      "year": "2023",
+      "text": "Concrete fiber capacity doubled; laboratory extended to test every incoming wire rod."
+    }
+  ],
+  "board": [
+    {
+      "name": "Megahed Nassar",
+      "role": "Chairman",
+      "note": "Founded the company in 1971 and still signs off on the drawing lines."
+    },
+    {
+      "name": "Fathy Ellaw",
+      "role": "Managing Director",
+      "note": "Runs production, expansion and the export desk."
+    },
+    {
+      "name": "Mohamed Megahed",
+      "role": "Board member",
+      "note": "Commercial and key accounts."
+    },
+    {
+      "name": "Riham Fathy",
+      "role": "Board member",
+      "note": "Quality and laboratory."
+    },
+    {
+      "name": "Rania Fathy",
+      "role": "Board member",
+      "note": "Supply chain and procurement."
+    },
+    {
+      "name": "Omar Megahed",
+      "role": "Board member",
+      "note": "Engineering and maintenance."
+    },
+    {
+      "name": "Nermeen Fathy",
+      "role": "Board member",
+      "note": "People and administration."
+    }
+  ],
+  "exhibitions": [
+    {
+      "name": "Egypt Projects",
+      "place": "Cairo",
+      "year": "2023",
+      "text": "Wire and fastener range shown to contractors working on the new cities programme."
+    },
+    {
+      "name": "YAPI Turkeybuild",
+      "place": "Istanbul",
+      "year": "2023",
+      "text": "Export meetings with distributors from the Gulf, the Balkans and North Africa."
+    },
+    {
+      "name": "International Industry Forum",
+      "place": "Cairo",
+      "year": "2022",
+      "text": "The group pavilion presented galvanized wire and concrete fiber to visiting delegations."
+    },
+    {
+      "name": "The Big 5 Construct Egypt",
+      "place": "Cairo",
+      "year": "2022",
+      "text": "Mesh and facade systems demonstrated with full-size cladding panels."
+    },
+    {
+      "name": "MACTECH",
+      "place": "Cairo",
+      "year": "2021",
+      "text": "Welding consumables shown alongside live MIG demonstrations."
+    },
+    {
+      "name": "The Big 5 Construct Kenya",
+      "place": "Nairobi",
+      "year": "2021",
+      "text": "First East African showing of the fencing and mesh ranges."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Residential towers, New Cairo",
+      "sector": "Housing",
+      "scope": "Rebar tying wire, brick mesh and cavity anchors across four towers.",
+      "year": "2022 – 2024"
+    },
+    {
+      "name": "Industrial floors, 10th of Ramadan",
+      "sector": "Industry",
+      "scope": "End-hooked steel fiber for 42,000 m² of jointless warehouse floor.",
+      "year": "2023"
+    },
+    {
+      "name": "Logistics park facade, Alexandria",
+      "sector": "Logistics",
+      "scope": "Expanded aluminum cladding over 6,800 m² of envelope.",
+      "year": "2023"
+    },
+    {
+      "name": "Agricultural fencing, Nubaria",
+      "sector": "Agriculture",
+      "scope": "Galvanized chain link and barbed wire for 26 km of field boundary.",
+      "year": "2021 – 2022"
+    },
+    {
+      "name": "Bridge deck mesh, Delta",
+      "sector": "Infrastructure",
+      "scope": "Welded mesh and drawn wire supplied against a rolling delivery schedule.",
+      "year": "2022"
+    },
+    {
+      "name": "Parking structure ceilings, Cairo",
+      "sector": "Commercial",
+      "scope": "Expanded metal ceiling panels and suspension for three parking levels.",
+      "year": "2024"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Inside the drawing mill",
+      "duration": "4:12",
+      "text": "Wire rod to finished coil: drawing, annealing and the gauge checks between each pass."
+    },
+    {
+      "title": "Galvanizing line walkthrough",
+      "duration": "3:05",
+      "text": "How the zinc layer is built up and how coating weight is measured on the line."
+    },
+    {
+      "title": "Concrete fiber dosing on site",
+      "duration": "5:38",
+      "text": "Dosing, mixing and finishing a steel fiber floor without balling."
+    },
+    {
+      "title": "Facade mesh installation",
+      "duration": "6:20",
+      "text": "Bracket layout and cassette fixing for expanded cladding panels."
+    }
+  ],
+  "whyUs": [
+    {
+      "title": "Own production",
+      "body": "Drawing, annealing, galvanizing and mesh pressing happen under one roof, so we control the schedule."
+    },
+    {
+      "title": "Batch testing",
+      "body": "Gauge, tensile strength and zinc weight checked on every batch, with the report attached to the delivery."
+    },
+    {
+      "title": "Export ready",
+      "body": "Export packing, certificates and documentation prepared for sea and land freight from two ports."
+    },
+    {
+      "title": "Cut to order",
+      "body": "Non-standard gauges, coil weights, panel sizes and thread lengths made against a drawing."
+    }
+  ]
+}

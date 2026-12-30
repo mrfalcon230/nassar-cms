@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main>
+  <div class="ng-pagehead">
+    <p class="ng-kicker">Blog</p>
+    <h1 class="ng-h1"><%= typeof tag !== 'undefined' && tag ? 'Tagged: ' + tag.name : 'Notes from the plant' %></h1>
+    <p class="ng-lede">Product guides, project notes and what we learn on site.</p>
+  </div>
+  <section class="ng-section">
+    <div class="ng-wrap">
+      <% if (allTags.length) { %>
+        <div class="ng-filters" role="group" aria-label="Tags">
+          <a class="ng-filter <%= (typeof tag === 'undefined' || !tag) ? 'is-on' : '' %>" href="/blog">All articles</a>
+          <% allTags.forEach(function(item){ %>
+            <a class="ng-filter <%= (typeof tag !== 'undefined' && tag && tag.slug === item.slug) ? 'is-on' : '' %>" href="/blog/tag/<%= item.slug %>"><%= item.name %> (<%= item.uses %>)</a>
+          <% }) %>
+        </div>
+      <% } %>
+      <% if (!posts.length) { %>
+        <p class="ng-note">No articles here yet.</p>
+      <% } %>
+      <div class="ng-grid ng-grid--3">
+        <% posts.forEach(function(post){ %>
+          <article class="ng-card ng-postcard">
+            <a href="/blog/<%= post.slug %>" class="ng-postcard-link">
+              <% if (post.cover_image) { %><span class="ng-postcard-media"><img src="/media/<%= post.cover_image %>" alt="<%= post.title %>" loading="lazy"></span><% } %>
+              <span class="ng-postcard-body">
+                <span class="ng-role"><%= h.fmtDate(post.published_at || post.created_at) %></span>
+                <span class="ng-postcard-title"><%= post.title %></span>
+                <span class="ng-postcard-excerpt"><%= post.excerpt %></span>
+                <% if (tags[post.id]) { %>
+                  <span class="ng-tags"><% tags[post.id].forEach(function(t){ %><span class="ng-chip"><%= t.name %></span><% }) %></span>
+                <% } %>
+              </span>
+            </a>
+          </article>
+        <% }) %>
+      </div>
+      <% if (pages > 1) { %>
+        <nav class="ng-pager" aria-label="Pagination">
+          <% if (page > 1) { %><a class="ng-btn ng-btn--quiet" href="/blog?page=<%= page - 1 %>">Newer</a><% } %>
+          <span class="ng-role">Page <%= page %> of <%= pages %></span>
+          <% if (page < pages) { %><a class="ng-btn ng-btn--quiet" href="/blog?page=<%= page + 1 %>">Older</a><% } %>
+        </nav>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

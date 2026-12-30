@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — <%= s.site_name %> admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="ad-body ad-body--login">
+  <main class="ad-login">
+    <div class="ad-login-card">
+      <span class="ad-brand-mark ad-brand-mark--lg">NG</span>
+      <h1><%= s.site_name %></h1>
+      <p class="ad-muted">Sign in to the content manager.</p>
+      <% if (error) { %><div class="ad-flash ad-flash--error"><%= error %></div><% } %>
+      <form method="post" action="/admin/login">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <label class="ad-field"><span>Email</span><input type="email" name="email" value="<%= email %>" required autocomplete="username" inputmode="email"></label>
+        <label class="ad-field"><span>Password</span><input type="password" name="password" required autocomplete="current-password"></label>
+        <button type="submit" class="ad-btn ad-btn--primary ad-btn--block">Sign in</button>
+      </form>
+      <p class="ad-login-foot"><a href="/">← Back to the site</a></p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<form method="post" action="<%= product ? '/admin/products/' + product.id : '/admin/products' %>" class="ad-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="ad-grid ad-grid--2">
+    <section class="ad-card">
+      <h2>Details</h2>
+      <label class="ad-field"><span>Name</span><input name="name" value="<%= product ? product.name : '' %>" required></label>
+      <label class="ad-field"><span>Slug (URL)</span><input name="slug" value="<%= product ? product.slug : '' %>" placeholder="auto from the name"></label>
+      <label class="ad-field"><span>Product line</span>
+        <select name="category_id">
+          <option value="">— none —</option>
+          <% categories.forEach(function(category){ %>
+            <option value="<%= category.id %>" <%= product && product.category_id === category.id ? 'selected' : '' %>><%= category.name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label class="ad-field"><span>Short description</span><textarea name="blurb" rows="4"><%= product ? product.blurb : '' %></textarea></label>
+      <label class="ad-field"><span>Image (media ID, optional)</span>
+        <input name="image_id" value="<%= product && product.image ? product.image : '' %>" placeholder="upload in Media, then paste the ID">
+      </label>
+      <div class="ad-row">
+        <label class="ad-check"><input type="checkbox" name="published" value="1" <%= !product || product.published ? 'checked' : '' %>> Published</label>
+        <label class="ad-check"><input type="checkbox" name="featured" value="1" <%= product && product.featured ? 'checked' : '' %>> Featured on the home page</label>
+      </div>
+      <label class="ad-field ad-field--short"><span>Order</span><input name="position" type="number" value="<%= product ? product.position : 0 %>"></label>
+    </section>
+    <section class="ad-card">
+      <h2>Specifications</h2>
+      <p class="ad-muted">Label and value pairs shown on the product page.</p>
+      <div data-specs>
+        <% (specs.length ? specs : [{label:'',value:''}]).forEach(function(spec){ %>
+          <div class="ad-spec-row">
+            <input name="spec_label" value="<%= spec.label %>" placeholder="Label, e.g. Diameter">
+            <input name="spec_value" value="<%= spec.value %>" placeholder="Value, e.g. 0.7 – 6.0 mm">
+            <button type="button" class="ad-btn ad-btn--sm ad-btn--danger" data-spec-remove>×</button>
+          </div>
+        <% }) %>
+      </div>
+      <button type="button" class="ad-btn ad-btn--sm" data-spec-add>+ Add a row</button>
+    </section>
+  </div>
+  <div class="ad-form-actions">
+    <button type="submit" class="ad-btn ad-btn--primary">Save product</button>
+    <a class="ad-btn" href="/admin/products">Cancel</a>
+    <% if (product) { %><a class="ad-link" href="/product/<%= product.slug %>" target="_blank" rel="noopener">View on site ↗</a><% } %>
+  </div>
+</form>
+<template id="spec-row">
+  <div class="ad-spec-row">
+    <input name="spec_label" placeholder="Label">
+    <input name="spec_value" placeholder="Value">
+    <button type="button" class="ad-btn ad-btn--sm ad-btn--danger" data-spec-remove>×</button>
+  </div>
+</template>
+<%- include('partials/foot') %>

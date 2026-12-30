@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= (typeof seoTitle !== 'undefined' && seoTitle) ? seoTitle : (title ? title + ' — ' + s.site_name : (s.seo_title || s.site_name)) %></title>
+<meta name="description" content="<%= (typeof seoDescription !== 'undefined' && seoDescription) ? seoDescription : (s.seo_description || '') %>">
+<meta property="og:title" content="<%= (typeof seoTitle !== 'undefined' && seoTitle) ? seoTitle : (title ? title + ' — ' + s.site_name : s.site_name) %>">
+<meta property="og:description" content="<%= (typeof seoDescription !== 'undefined' && seoDescription) ? seoDescription : (s.seo_description || '') %>">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4a0c15">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="ng-body-root">

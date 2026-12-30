@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main>
+  <div class="ng-pagehead">
+    <p class="ng-kicker">Products</p>
+    <h1 class="ng-h1">Everything we manufacture</h1>
+    <p class="ng-lede"><%= products.length %> products across <%= categories.length %> lines. Add what you need to a quote request and the sales desk answers with stock or a mill date.</p>
+  </div>
+  <section class="ng-section">
+    <div class="ng-wrap">
+      <div class="ng-filters" role="group" aria-label="Filter by product line">
+        <button type="button" class="ng-filter is-on" data-filter="all">All (<%= products.length %>)</button>
+        <% categories.forEach(function(category){ %>
+          <button type="button" class="ng-filter" data-filter="<%= category.slug %>"><%= category.name %></button>
+        <% }) %>
+      </div>
+      <div class="ng-grid ng-grid--3" data-product-grid>
+        <% products.forEach(function(product){ %>
+          <article class="ng-card ng-prodcard" data-category="<%= product.category_slug || '' %>">
+            <a href="/product/<%= product.slug %>" class="ng-prodcard-top">
+              <span class="ng-prodcard-art">
+                <% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= product.name %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: product.category_art || 'wire' }) %><% } %>
+              </span>
+              <span class="ng-prodcard-name"><%= product.name %></span>
+              <span class="ng-prodcard-blurb"><%= product.blurb %></span>
+            </a>
+            <div class="ng-prodcard-foot">
+              <span class="ng-chip"><%= product.category_name || 'Product' %></span>
+              <div class="ng-prodcard-actions">
+                <a href="/product/<%= product.slug %>" class="ng-textlink">Details</a>
+                <button type="button" class="ng-btn ng-btn--small" data-add="<%= product.slug %>" data-name="<%= product.name %>">Add to quote</button>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+      <p class="ng-note" data-empty-filter hidden>No products in this line yet.</p>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

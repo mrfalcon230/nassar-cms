@@ -1,0 +1,60 @@
+<%- include('partials/head') %>
+<div class="ad-stats">
+  <div class="ad-stat"><span class="ad-stat-num"><%= stats.products %></span><span class="ad-stat-label">Products</span><small><%= stats.publishedProducts %> published</small></div>
+  <div class="ad-stat"><span class="ad-stat-num"><%= stats.posts %></span><span class="ad-stat-label">Blog posts</span><small><%= stats.publishedPosts %> live · <%= stats.drafts %> drafts</small></div>
+  <div class="ad-stat"><span class="ad-stat-num"><%= stats.quotes %></span><span class="ad-stat-label">Requests</span><small><%= stats.newQuotes %> new</small></div>
+  <div class="ad-stat"><span class="ad-stat-num"><%= stats.pages %></span><span class="ad-stat-label">Pages</span><small><%= stats.media %> images in media</small></div>
+</div>
+
+<div class="ad-grid">
+  <section class="ad-card">
+    <header class="ad-card-head">
+      <h2>Requests, last 14 days</h2>
+      <a href="/admin/quotes" class="ad-link">All requests →</a>
+    </header>
+    <% var max = Math.max.apply(null, series.map(function(p){ return p.count; }).concat([1])); %>
+    <div class="ad-chart" role="img" aria-label="Quote requests per day, last 14 days">
+      <% series.forEach(function(point){ %>
+        <span class="ad-chart-bar" style="height: <%= Math.round((point.count / max) * 100) %>%" title="<%= point.day %>: <%= point.count %>"></span>
+      <% }) %>
+    </div>
+    <div class="ad-chart-legend"><span><%= series[0].day %></span><span><%= series[series.length - 1].day %></span></div>
+  </section>
+
+  <section class="ad-card">
+    <header class="ad-card-head"><h2>Latest requests</h2><a href="/admin/quotes" class="ad-link">Open list →</a></header>
+    <% if (!recentQuotes.length) { %><p class="ad-muted">No requests yet.</p><% } %>
+    <ul class="ad-list">
+      <% recentQuotes.forEach(function(quote){ %>
+        <li>
+          <a href="/admin/quotes/<%= quote.id %>"><strong><%= quote.name %></strong> · <span class="ad-muted"><%= quote.kind === 'contact' ? 'Enquiry' : 'Quote' %> <%= quote.ref %></span></a>
+          <span class="ad-badge ad-badge--<%= quote.status %>"><%= quote.status %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="ad-card">
+    <header class="ad-card-head"><h2>Recently edited posts</h2><a href="/admin/posts" class="ad-link">All posts →</a></header>
+    <% if (!recentPosts.length) { %><p class="ad-muted">No posts yet.</p><% } %>
+    <ul class="ad-list">
+      <% recentPosts.forEach(function(post){ %>
+        <li>
+          <a href="/admin/posts/<%= post.id %>/edit"><%= post.title %></a>
+          <span class="ad-badge ad-badge--<%= post.status %>"><%= post.status %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="ad-card">
+    <header class="ad-card-head"><h2>Quick actions</h2></header>
+    <div class="ad-actions">
+      <a class="ad-btn ad-btn--primary" href="/admin/posts/new">Write a post</a>
+      <a class="ad-btn" href="/admin/products/new">Add a product</a>
+      <a class="ad-btn" href="/admin/media">Upload images</a>
+      <a class="ad-btn" href="/admin/settings">Site settings</a>
+    </div>
+  </section>
+</div>
+<%- include('partials/foot') %>

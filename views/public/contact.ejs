@@ -1,0 +1,58 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main>
+  <div class="ng-pagehead">
+    <p class="ng-kicker">Contact</p>
+    <h1 class="ng-h1">Talk to the sales desk</h1>
+    <p class="ng-lede">A gauge, a quantity, a delivery date. Send it and you get an answer within one working day.</p>
+  </div>
+  <section class="ng-section">
+    <div class="ng-wrap">
+      <div class="ng-grid ng-grid--3">
+        <a class="ng-card ng-pad ng-contact" href="tel:<%= (s.phone || '').replace(/\s/g, '') %>">
+          <h3 class="ng-h3">Call</h3>
+          <p class="ng-body">Hotline <%= s.hotline %><br><%= s.phone %></p>
+        </a>
+        <a class="ng-card ng-pad ng-contact" href="mailto:<%= s.email %>">
+          <h3 class="ng-h3">Email</h3>
+          <p class="ng-body"><%= s.email %><br><%= s.sales_email %></p>
+        </a>
+        <div class="ng-card ng-pad ng-contact">
+          <h3 class="ng-h3">Plant</h3>
+          <p class="ng-body"><%= s.address %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="ng-section ng-section--cream">
+    <div class="ng-wrap">
+      <div class="ng-sechead"><div><p class="ng-kicker">Message</p><h2 class="ng-h2">Send an enquiry</h2></div></div>
+      <% if (sent) { %>
+        <div class="ng-card ng-pad ng-success">
+          <h3 class="ng-h3">Got it — reference <%= ref %></h3>
+          <p class="ng-body">The sales desk has your message and answers within one working day.</p>
+          <a href="/products" class="ng-btn ng-btn--quiet">Back to products</a>
+        </div>
+      <% } else { %>
+        <% if (typeof error !== 'undefined' && error) { %><p class="ng-error"><%= error %></p><% } %>
+        <form class="ng-form" method="post" action="/contact">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div class="ng-form-row">
+            <label class="ng-field"><span>Your name</span><input name="name" required autocomplete="name"></label>
+            <label class="ng-field"><span>Company</span><input name="company" autocomplete="organization"></label>
+          </div>
+          <div class="ng-form-row">
+            <label class="ng-field"><span>Email</span><input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+            <label class="ng-field"><span>Phone</span><input name="phone" autocomplete="tel" inputmode="tel"></label>
+          </div>
+          <label class="ng-field"><span>What do you need?</span><textarea name="message" rows="5" required></textarea></label>
+          <div class="ng-form-actions">
+            <button type="submit" class="ng-btn ng-btn--orange">Send enquiry</button>
+            <span class="ng-note">Saved to the site and answered by the sales desk.</span>
+          </div>
+        </form>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

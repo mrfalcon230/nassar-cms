@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<form method="post" action="/admin/navigation" class="ad-card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <h2>Menu links</h2>
+  <table class="ad-table">
+    <thead><tr><th>Where</th><th>Label</th><th>URL</th><th>Order</th><th>Visible</th><th class="ad-right">Remove</th></tr></thead>
+    <tbody>
+      <% items.forEach(function(item){ %>
+        <tr>
+          <td data-label="Where"><span class="ad-badge"><%= item.location %></span><input type="hidden" name="id" value="<%= item.id %>"></td>
+          <td data-label="Label"><input name="label_<%= item.id %>" value="<%= item.label %>"></td>
+          <td data-label="URL"><input name="url_<%= item.id %>" value="<%= item.url %>"></td>
+          <td data-label="Order"><input class="ad-input-xs" type="number" name="position_<%= item.id %>" value="<%= item.position %>"></td>
+          <td data-label="Visible"><input type="checkbox" name="visible_<%= item.id %>" value="1" <%= item.visible ? 'checked' : '' %>></td>
+          <td data-label="Remove" class="ad-right">
+            <button class="ad-btn ad-btn--sm ad-btn--danger" type="submit" formaction="/admin/navigation/<%= item.id %>/delete" formnovalidate>Remove</button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <div class="ad-form-actions"><button class="ad-btn ad-btn--primary" type="submit">Save menu</button></div>
+</form>
+<section class="ad-card">
+  <h2>Add a link</h2>
+  <form method="post" action="/admin/navigation/add" class="ad-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="ad-row">
+      <label class="ad-field"><span>Label</span><input name="label" required></label>
+      <label class="ad-field"><span>URL</span><input name="url" placeholder="/blog" required></label>
+      <label class="ad-field"><span>Where</span>
+        <select name="location"><option value="header">Header</option><option value="footer_company">Footer — company</option><option value="footer_products">Footer — more</option></select>
+      </label>
+      <label class="ad-field ad-field--short"><span>Order</span><input type="number" name="position" value="9"></label>
+    </div>
+    <button class="ad-btn ad-btn--primary" type="submit">Add link</button>
+  </form>
+</section>
+<%- include('partials/foot') %>

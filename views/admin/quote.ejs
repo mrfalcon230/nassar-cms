@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<div class="ad-grid ad-grid--2">
+  <section class="ad-card">
+    <h2><%= quote.name %> <span class="ad-badge ad-badge--<%= quote.status %>"><%= quote.status %></span></h2>
+    <dl class="ad-facts">
+      <dt>Reference</dt><dd><%= quote.ref %></dd>
+      <dt>Type</dt><dd><%= quote.kind === 'contact' ? 'Enquiry' : 'Quote request' %></dd>
+      <dt>Company</dt><dd><%= quote.company || '—' %></dd>
+      <dt>Email</dt><dd><a href="mailto:<%= quote.email %>"><%= quote.email %></a></dd>
+      <dt>Phone</dt><dd><%= quote.phone || '—' %></dd>
+      <dt>Received</dt><dd><%= h.fmtDate(quote.created_at, true) %></dd>
+    </dl>
+    <% if (quote.message) { %><div class="ad-message"><%= quote.message %></div><% } %>
+    <form method="post" action="/admin/quotes/<%= quote.id %>/status" class="ad-row">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <select name="status">
+        <option value="new" <%= quote.status === 'new' ? 'selected' : '' %>>New</option>
+        <option value="contacted" <%= quote.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
+        <option value="won" <%= quote.status === 'won' ? 'selected' : '' %>>Won</option>
+        <option value="lost" <%= quote.status === 'lost' ? 'selected' : '' %>>Lost</option>
+      </select>
+      <button class="ad-btn ad-btn--primary" type="submit">Update status</button>
+    </form>
+  </section>
+  <section class="ad-card">
+    <h2>Items (<%= items.length %>)</h2>
+    <% if (items.length) { %>
+      <ul class="ad-list">
+        <% items.forEach(function(item){ %>
+          <li><span><%= item.quantity %> × <%= item.product_name %></span></li>
+        <% }) %>
+      </ul>
+    <% } else { %><p class="ad-muted">This is a message, not a product list.</p><% } %>
+    <form method="post" action="/admin/quotes/<%= quote.id %>/delete" onsubmit="return confirm('Delete this request?');">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="ad-btn ad-btn--danger" type="submit">Delete request</button>
+    </form>
+  </section>
+</div>
+<%- include('partials/foot') %>

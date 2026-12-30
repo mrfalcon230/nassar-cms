@@ -1,0 +1,60 @@
+<section class="ng-cta">
+  <div class="ng-wrap ng-cta-inner">
+    <div>
+      <h2 class="ng-h2 ng-h2--light">Need a quote or a sample?</h2>
+      <p class="ng-cta-text">Tell us the gauge, the quantity and the delivery date. Our sales desk answers with stock or mill dates within one working day.</p>
+    </div>
+    <div class="ng-cta-actions">
+      <a href="/contact" class="ng-btn ng-btn--orange">Contact the sales desk</a>
+      <a class="ng-btn ng-btn--ghost-light" href="tel:<%= (s.phone || '').replace(/\s/g, '') %>"><%= s.phone %></a>
+    </div>
+  </div>
+</section>
+<footer class="ng-footer">
+  <div class="ng-wrap">
+    <div class="ng-footer-top">
+      <div>
+        <span class="ng-logo">
+          <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="6" fill="#4a0c15" stroke="#ffffff" stroke-width="1.5"/>
+            <g stroke="#ff6900" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <circle cx="22" cy="22" r="11"/><circle cx="22" cy="22" r="6.5" opacity="0.75"/>
+              <path d="M22 5v6M22 33v6M5 22h6M33 22h6"/>
+            </g>
+            <circle cx="22" cy="22" r="2.4" fill="#ff6900"/>
+          </svg>
+          <span class="ng-logo-words"><strong>NASSAR</strong><em>GROUP</em></span>
+        </span>
+        <p class="ng-footer-text"><%= s.site_description %></p>
+      </div>
+      <div>
+        <p class="ng-footer-head">Company</p>
+        <nav class="ng-footer-links">
+          <% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %>
+        </nav>
+      </div>
+      <div>
+        <p class="ng-footer-head">More</p>
+        <nav class="ng-footer-links">
+          <% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %>
+        </nav>
+      </div>
+      <div>
+        <p class="ng-footer-head">Contact</p>
+        <ul class="ng-footer-list">
+          <li><%= s.address %></li>
+          <li><a href="tel:<%= (s.phone || '').replace(/\s/g, '') %>"><%= s.phone %></a></li>
+          <li><a href="mailto:<%= s.email %>"><%= s.email %></a></li>
+          <li><%= s.hours %></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ng-footer-base">
+      <span>© <%= year %> <%= s.site_legal %>. All rights reserved.</span>
+      <span><%= s.footer_note %></span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

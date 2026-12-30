@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<form method="post" action="/admin/settings" class="ad-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="ad-card">
+    <h2>Site</h2>
+    <div class="ad-grid ad-grid--2">
+      <% fields.slice(0, 3).forEach(function(field){ %>
+        <label class="ad-field"><span><%= field[1] %></span><input name="<%= field[0] %>" value="<%= current[field[0]] || '' %>"></label>
+      <% }) %>
+    </div>
+    <label class="ad-field"><span>Short description</span><textarea name="site_description" rows="2"><%= current.site_description || '' %></textarea></label>
+  </section>
+  <section class="ad-card">
+    <h2>Contact</h2>
+    <div class="ad-grid ad-grid--2">
+      <% fields.slice(4, 11).forEach(function(field){ %>
+        <label class="ad-field"><span><%= field[1] %></span><input name="<%= field[0] %>" value="<%= current[field[0]] || '' %>"></label>
+      <% }) %>
+    </div>
+  </section>
+  <section class="ad-card">
+    <h2>SEO and copy</h2>
+    <label class="ad-field"><span>Default SEO title</span><input name="seo_title" value="<%= current.seo_title || '' %>"></label>
+    <label class="ad-field"><span>Default SEO description</span><textarea name="seo_description" rows="2"><%= current.seo_description || '' %></textarea></label>
+    <label class="ad-field"><span>Quote page notice</span><textarea name="quote_notice" rows="2"><%= current.quote_notice || '' %></textarea></label>
+  </section>
+  <div class="ad-form-actions"><button class="ad-btn ad-btn--primary" type="submit">Save settings</button></div>
+</form>
+<%- include('partials/foot') %>

@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<form method="post" action="<%= page ? '/admin/pages/' + page.id : '/admin/pages' %>" class="ad-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="ad-grid ad-grid--2">
+    <section class="ad-card">
+      <h2>Page</h2>
+      <label class="ad-field"><span>Title</span><input name="title" value="<%= page ? page.title : '' %>" required></label>
+      <label class="ad-field"><span>Slug</span><input name="slug" value="<%= page ? page.slug : '' %>" placeholder="auto from the title"></label>
+      <label class="ad-check"><input type="checkbox" name="published" value="1" <%= !page || page.published ? 'checked' : '' %>> Published</label>
+    </section>
+    <section class="ad-card">
+      <h2>SEO</h2>
+      <label class="ad-field"><span>SEO title</span><input name="seo_title" value="<%= page ? page.seo_title || '' : '' %>"></label>
+      <label class="ad-field"><span>SEO description</span><textarea name="seo_description" rows="3"><%= page ? page.seo_description || '' : '' %></textarea></label>
+    </section>
+  </div>
+  <section class="ad-card">
+    <h2>Content</h2>
+    <div class="ad-editor" data-editor>
+      <div class="ad-editor-bar" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="bold"><strong>B</strong></button>
+        <button type="button" data-cmd="italic"><em>I</em></button>
+        <button type="button" data-cmd="formatBlock" data-value="h2">H2</button>
+        <button type="button" data-cmd="formatBlock" data-value="h3">H3</button>
+        <button type="button" data-cmd="formatBlock" data-value="p">P</button>
+        <button type="button" data-cmd="insertUnorderedList">• List</button>
+        <button type="button" data-cmd="insertOrderedList">1. List</button>
+        <button type="button" data-cmd="formatBlock" data-value="blockquote">Quote</button>
+        <button type="button" data-cmd="createLink">Link</button>
+        <button type="button" data-image>Image</button>
+        <button type="button" data-cmd="removeFormat">Clear</button>
+      </div>
+      <div class="ad-editor-area" contenteditable="true" data-editor-area><%- page ? page.body : '' %></div>
+      <textarea name="body" hidden data-editor-input><%= page ? page.body : '' %></textarea>
+      <input type="file" accept="image/*" hidden data-editor-file>
+    </div>
+  </section>
+  <div class="ad-form-actions">
+    <button type="submit" class="ad-btn ad-btn--primary">Save page</button>
+    <a class="ad-btn" href="/admin/pages">Cancel</a>
+  </div>
+</form>
+<%- include('partials/foot') %>

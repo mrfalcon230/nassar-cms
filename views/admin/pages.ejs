@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<div class="ad-toolbar">
+  <p class="ad-muted">Pages are served at <code>/p/&lt;slug&gt;</code>.</p>
+  <a class="ad-btn ad-btn--primary" href="/admin/pages/new">New page</a>
+</div>
+<div class="ad-card">
+  <table class="ad-table">
+    <thead><tr><th>Title</th><th>Status</th><th>Updated</th><th class="ad-right">Actions</th></tr></thead>
+    <tbody>
+      <% pages.forEach(function(page){ %>
+        <tr>
+          <td data-label="Title"><a href="/admin/pages/<%= page.id %>/edit"><strong><%= page.title %></strong></a><div class="ad-muted ad-small">/p/<%= page.slug %></div></td>
+          <td data-label="Status"><span class="ad-badge ad-badge--<%= page.published ? 'published' : 'draft' %>"><%= page.published ? 'live' : 'hidden' %></span></td>
+          <td data-label="Updated"><%= h.fmtDate(page.updated_at, true) %></td>
+          <td data-label="Actions" class="ad-right">
+            <a class="ad-btn ad-btn--sm" href="/p/<%= page.slug %>" target="_blank" rel="noopener">View</a>
+            <a class="ad-btn ad-btn--sm" href="/admin/pages/<%= page.id %>/edit">Edit</a>
+            <form method="post" action="/admin/pages/<%= page.id %>/delete" class="ad-inline" onsubmit="return confirm('Delete this page?');">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="ad-btn ad-btn--sm ad-btn--danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/foot') %>

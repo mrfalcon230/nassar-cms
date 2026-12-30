@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+let s = fs.readFileSync('/workspace/nassar-site/src/data.ts', 'utf8');
+s = s.replace(/export type [\s\S]*?\n\};\n/g, '');
+s = s.replace(/export const (\w+)(?::[^=]+)?\s*=/g, 'const $1 =');
+s = s.replace(/ as const/g, '');
+s = s.split('export function')[0];
+s += '\nmodule.exports = {company, stats, categories, products, values, milestones, board, exhibitions, projects, videos, whyUs};\n';
+const module_ = { exports: {} };
+new Function('module', 'exports', s)(module_, module_.exports);
+fs.writeFileSync('data/content.json', JSON.stringify(module_.exports, null, 2));
+console.log('categories', module_.exports.categories.length, 'products', module_.exports.products.length, 'keys', Object.keys(module_.exports).join(','));

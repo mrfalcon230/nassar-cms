@@ -1,0 +1,48 @@
+<%- include('partials/head') %>
+<div class="ad-grid ad-grid--2">
+  <section class="ad-card">
+    <h2>Product lines</h2>
+    <table class="ad-table">
+      <thead><tr><th>Name</th><th>Products</th><th class="ad-right">Actions</th></tr></thead>
+      <tbody>
+        <% categories.forEach(function(category){ %>
+          <tr>
+            <td data-label="Name">
+              <form method="post" action="/admin/categories/<%= category.id %>" class="ad-inline-form">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input name="name" value="<%= category.name %>" aria-label="Name">
+                <input name="tagline" value="<%= category.tagline || '' %>" placeholder="Tagline" aria-label="Tagline">
+                <input name="art" value="<%= category.art || 'wire' %>" class="ad-input-sm" placeholder="art" aria-label="Artwork">
+                <input name="position" type="number" value="<%= category.position %>" class="ad-input-xs" aria-label="Order">
+                <button class="ad-btn ad-btn--sm" type="submit">Save</button>
+              </form>
+            </td>
+            <td data-label="Products"><%= category.product_count %></td>
+            <td data-label="Actions" class="ad-right">
+              <form method="post" action="/admin/categories/<%= category.id %>/delete" class="ad-inline" onsubmit="return confirm('Delete this line? Products stay but become uncategorised.');">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="ad-btn ad-btn--sm ad-btn--danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <p class="ad-muted ad-small">Artwork: wire, wool, fiber, fastener, weld or mesh.</p>
+  </section>
+  <section class="ad-card">
+    <h2>New line</h2>
+    <form method="post" action="/admin/categories" class="ad-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="ad-field"><span>Name</span><input name="name" required></label>
+      <label class="ad-field"><span>Tagline</span><input name="tagline"></label>
+      <label class="ad-field"><span>Description</span><textarea name="blurb" rows="3"></textarea></label>
+      <label class="ad-field"><span>Artwork</span>
+        <select name="art"><option>wire</option><option>wool</option><option>fiber</option><option>fastener</option><option>weld</option><option>mesh</option></select>
+      </label>
+      <label class="ad-field ad-field--short"><span>Order</span><input type="number" name="position" value="0"></label>
+      <button class="ad-btn ad-btn--primary" type="submit">Create line</button>
+    </form>
+  </section>
+</div>
+<%- include('partials/foot') %>

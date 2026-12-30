@@ -1,0 +1,80 @@
+<svg viewBox="0 0 200 190" class="ng-art" aria-hidden="true" focusable="false">
+<% if (kind === 'wool') { %>
+  <g fill="none" stroke-linecap="round" stroke-width="2.4">
+    <g stroke="#4a0c15">
+      <path d="M46 120c8-30 26-46 54-46s46 16 54 46"/>
+      <path d="M52 118c6-24 22-38 48-38s42 14 48 38" opacity="0.7"/>
+      <path d="M60 116c5-18 19-30 40-30s35 12 40 30" opacity="0.45"/>
+      <path d="M40 126h120"/>
+    </g>
+    <g stroke="#ff6900" stroke-width="2">
+      <path d="M70 100c6-10 18-14 30-10M96 88c10-4 22 0 28 8M108 104c10-2 18 2 22 10M78 112c8-4 18-2 24 4"/>
+    </g>
+  </g>
+<% } else if (kind === 'fiber') { %>
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#4a0c15" stroke-width="2.6">
+      <path d="M44 70h26M44 70v-8h6M70 70v8h-6"/>
+      <path d="M78 66h26M78 66v-8h6M104 66v8h-6"/>
+      <path d="M114 70h26M114 70v-8h6M140 70v8h-6"/>
+      <path d="M56 108h24M56 108v-7h5M80 108v7h-5"/>
+      <path d="M96 118h26M96 118v-7h5M122 118v7h-5"/>
+      <path d="M124 100h24M124 100v-7h5M148 100v7h-5"/>
+    </g>
+    <g stroke="#ff6900" stroke-width="2.6">
+      <path d="M60 84h26M60 84v-8h6M86 84v8h-6"/>
+      <path d="M132 84h26M132 84v-8h6M158 84v8h-6"/>
+    </g>
+    <rect x="34" y="48" width="132" height="86" rx="8" stroke="#4a0c15" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
+  </g>
+<% } else if (kind === 'fastener') { %>
+  <g>
+    <% [0,1,2,3,4].forEach(function(i){ %>
+      <g transform="translate(<%= 52 + i * 24 %> 44) rotate(<%= i % 2 ? 8 : -6 %>)">
+        <rect x="-2" y="0" width="4" height="52" rx="2" fill="#4a0c15"/>
+        <path d="M-2 52h4l-2 10z" fill="#4a0c15"/>
+        <ellipse cx="0" cy="0" rx="9" ry="4" fill="#ff6900"/>
+      </g>
+    <% }) %>
+    <g transform="translate(46 116)">
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#4a0c15" stroke-width="3"/>
+      <circle cx="0" cy="0" r="5" fill="none" stroke="#4a0c15" stroke-width="2"/>
+      <rect x="20" y="-7" width="86" height="14" rx="4" fill="#f7f2ed" stroke="#4a0c15" stroke-width="2.4"/>
+      <path d="M104-7l14 7-14 7z" fill="#4a0c15"/>
+    </g>
+  </g>
+<% } else if (kind === 'weld') { %>
+  <g fill="none" stroke-linecap="round">
+    <g transform="rotate(-18 100 90)">
+      <rect x="46" y="84" width="86" height="9" rx="4" fill="#4a0c15"/>
+      <rect x="132" y="84" width="14" height="9" rx="2" fill="#ff6900"/>
+    </g>
+    <g stroke="#ff6900" stroke-width="2.6">
+      <path d="M150 96l14 8M148 108l16 2M144 118l14-4"/>
+      <circle cx="156" cy="104" r="4" fill="#ff6900" stroke="none"/>
+    </g>
+    <g stroke="#4a0c15" stroke-width="2.4">
+      <path d="M40 132h120"/><path d="M52 132l6-10h84l6 10"/>
+    </g>
+    <rect x="58" y="46" width="84" height="24" rx="6" stroke="#4a0c15" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>
+  </g>
+<% } else if (kind === 'mesh') { %>
+  <g fill="none" stroke="#4a0c15" stroke-width="2.2" stroke-linejoin="round">
+    <% for (var r = 0; r < 5; r++) { for (var c = 0; c < 6; c++) { var x = 40 + c * 24 + (r % 2 ? 12 : 0); var y = 52 + r * 20; %>
+      <path d="M<%= x %> <%= y %>l12 10-12 10-12-10z"/>
+    <% } } %>
+    <rect x="28" y="40" width="144" height="112" rx="6" stroke="#ff6900" stroke-width="2.6"/>
+  </g>
+<% } else { %>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="54" cy="96" rx="18" ry="46" fill="#f7f2ed" stroke="#4a0c15" stroke-width="3"/>
+    <ellipse cx="54" cy="96" rx="7" ry="18" fill="#ffffff" stroke="#4a0c15" stroke-width="2.5"/>
+    <path d="M54 50h84a13 13 0 0 1 13 13v66a13 13 0 0 1-13 13H54z" fill="#f7f2ed" stroke="#4a0c15" stroke-width="3"/>
+    <g stroke="#4a0c15" stroke-width="2.6" opacity="0.9">
+      <path d="M58 64c26 8 56 8 88 0"/><path d="M58 78c26 8 56 8 88 0"/><path d="M58 92c26 8 56 8 88 0"/>
+      <path d="M58 106c26 8 56 8 88 0"/><path d="M58 120c26 8 56 8 88 0"/>
+    </g>
+    <path d="M142 96c26 4 32 24 12 34-12 6-26 6-38 12" stroke="#ff6900" stroke-width="3.4"/>
+  </g>
+<% } %>
+</svg>

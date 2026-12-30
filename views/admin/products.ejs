@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<div class="ad-toolbar">
+  <form method="get" action="/admin/products" class="ad-search">
+    <input type="search" name="q" value="<%= q %>" placeholder="Search products…" aria-label="Search products">
+    <button class="ad-btn" type="submit">Search</button>
+  </form>
+  <a class="ad-btn ad-btn--primary" href="/admin/products/new">New product</a>
+</div>
+
+<div class="ad-card">
+  <table class="ad-table">
+    <thead><tr><th>Name</th><th>Line</th><th>Status</th><th>Featured</th><th class="ad-right">Actions</th></tr></thead>
+    <tbody>
+      <% products.forEach(function(product){ %>
+        <tr>
+          <td data-label="Name">
+            <a href="/admin/products/<%= product.id %>/edit"><strong><%= product.name %></strong></a>
+            <div class="ad-muted ad-small">/product/<%= product.slug %></div>
+          </td>
+          <td data-label="Line"><%= product.category_name || '—' %></td>
+          <td data-label="Status"><span class="ad-badge ad-badge--<%= product.published ? 'published' : 'draft' %>"><%= product.published ? 'live' : 'hidden' %></span></td>
+          <td data-label="Featured"><%= product.featured ? '★' : '—' %></td>
+          <td data-label="Actions" class="ad-right">
+            <a class="ad-btn ad-btn--sm" href="/product/<%= product.slug %>" target="_blank" rel="noopener">View</a>
+            <a class="ad-btn ad-btn--sm" href="/admin/products/<%= product.id %>/edit">Edit</a>
+            <form method="post" action="/admin/products/<%= product.id %>/delete" class="ad-inline" onsubmit="return confirm('Delete this product?');">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button type="submit" class="ad-btn ad-btn--sm ad-btn--danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% if (!products.length) { %><p class="ad-muted">No products yet. <a href="/admin/products/new">Add the first one</a>.</p><% } %>
+</div>
+<%- include('partials/foot') %>

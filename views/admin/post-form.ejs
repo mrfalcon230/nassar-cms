@@ -1,0 +1,73 @@
+<%- include('partials/head') %>
+<form method="post" action="<%= post ? '/admin/posts/' + post.id : '/admin/posts' %>" class="ad-form" data-post-form>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="ad-grid ad-grid--2">
+    <section class="ad-card">
+      <h2>The post</h2>
+      <label class="ad-field"><span>Title</span><input name="title" value="<%= post ? post.title : '' %>" required data-title></label>
+      <label class="ad-field"><span>Slug</span><input name="slug" value="<%= post ? post.slug : '' %>" placeholder="auto from the title"></label>
+      <label class="ad-field"><span>Excerpt</span><textarea name="excerpt" rows="3" placeholder="Shown on cards and in search results"><%= post ? post.excerpt : '' %></textarea></label>
+      <label class="ad-field"><span>Tags (comma separated)</span><input name="tags" value="<%= post ? post.tagsList : '' %>" placeholder="Product guide, Export"></label>
+    </section>
+    <section class="ad-card">
+      <h2>Publishing</h2>
+      <label class="ad-field"><span>Status</span>
+        <select name="status" data-status>
+          <option value="draft" <%= post && post.status === 'draft' ? 'selected' : '' %>>Draft</option>
+          <option value="published" <%= post && post.status === 'published' ? 'selected' : '' %>>Published</option>
+          <option value="scheduled" <%= post && post.status === 'scheduled' ? 'selected' : '' %>>Scheduled</option>
+        </select>
+      </label>
+      <label class="ad-field"><span>Publish date</span>
+        <input type="datetime-local" name="published_at" value="<%= post && post.published_at ? new Date(post.published_at).toISOString().slice(0,16) : '' %>">
+      </label>
+      <p class="ad-muted ad-small">Leave the date empty to publish now. A future date with “Scheduled” publishes itself.</p>
+      <label class="ad-field"><span>Cover image (media ID)</span>
+        <input name="cover_image" value="<%= post && post.cover_image ? post.cover_image : '' %>" placeholder="upload in Media, then paste the ID">
+      </label>
+      <details class="ad-details">
+        <summary>Media library</summary>
+        <div class="ad-media-pick">
+          <% media.forEach(function(item){ %>
+            <button type="button" class="ad-media-pick-item" data-media-id="<%= item.id %>" title="<%= item.original_name %>">
+              <img src="/media/<%= item.id %>" alt="">
+            </button>
+          <% }) %>
+          <% if (!media.length) { %><p class="ad-muted ad-small">No images uploaded yet.</p><% } %>
+        </div>
+      </details>
+    </section>
+  </div>
+  <section class="ad-card">
+    <h2>Body</h2>
+    <div class="ad-editor" data-editor>
+      <div class="ad-editor-bar" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="bold"><strong>B</strong></button>
+        <button type="button" data-cmd="italic"><em>I</em></button>
+        <button type="button" data-cmd="formatBlock" data-value="h2">H2</button>
+        <button type="button" data-cmd="formatBlock" data-value="h3">H3</button>
+        <button type="button" data-cmd="formatBlock" data-value="p">P</button>
+        <button type="button" data-cmd="insertUnorderedList">• List</button>
+        <button type="button" data-cmd="insertOrderedList">1. List</button>
+        <button type="button" data-cmd="formatBlock" data-value="blockquote">Quote</button>
+        <button type="button" data-cmd="createLink">Link</button>
+        <button type="button" data-image>Image</button>
+        <button type="button" data-cmd="removeFormat">Clear</button>
+      </div>
+      <div class="ad-editor-area" contenteditable="true" data-editor-area><%- post ? post.body : '' %></div>
+      <textarea name="body" hidden data-editor-input><%= post ? post.body : '' %></textarea>
+      <input type="file" accept="image/*" hidden data-editor-file>
+    </div>
+  </section>
+  <section class="ad-card">
+    <h2>SEO</h2>
+    <label class="ad-field"><span>SEO title</span><input name="seo_title" value="<%= post ? post.seo_title || '' : '' %>"></label>
+    <label class="ad-field"><span>SEO description</span><textarea name="seo_description" rows="2"><%= post ? post.seo_description || '' : '' %></textarea></label>
+  </section>
+  <div class="ad-form-actions">
+    <button type="submit" class="ad-btn ad-btn--primary">Save post</button>
+    <a class="ad-btn" href="/admin/posts">Cancel</a>
+    <% if (post) { %><a class="ad-link" href="/blog/<%= post.slug %>" target="_blank" rel="noopener">View on site ↗</a><% } %>
+  </div>
+</form>
+<%- include('partials/foot') %>

@@ -1,0 +1,23 @@
+<%- include('partials/head') %>
+<form method="post" action="<%= user ? '/admin/users/' + user.id : '/admin/users' %>" class="ad-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="ad-card">
+    <h2><%= user ? 'Edit user' : 'New user' %></h2>
+    <div class="ad-grid ad-grid--2">
+      <label class="ad-field"><span>Name</span><input name="name" value="<%= user ? user.name : '' %>" required></label>
+      <label class="ad-field"><span>Email</span><input type="email" name="email" value="<%= user ? user.email : '' %>" required></label>
+      <label class="ad-field"><span>Password <%= user ? '(leave empty to keep)' : '' %></span><input type="password" name="password" <%= user ? '' : 'required' %> autocomplete="new-password"></label>
+      <label class="ad-field"><span>Role</span>
+        <select name="role">
+          <% roles.forEach(function(role){ %><option value="<%= role %>" <%= user && user.role === role ? 'selected' : '' %>><%= role %></option><% }) %>
+        </select>
+      </label>
+    </div>
+    <label class="ad-check"><input type="checkbox" name="active" value="1" <%= !user || user.active ? 'checked' : '' %>> Active (can sign in)</label>
+  </section>
+  <div class="ad-form-actions">
+    <button class="ad-btn ad-btn--primary" type="submit">Save user</button>
+    <a class="ad-btn" href="/admin/users">Cancel</a>
+  </div>
+</form>
+<%- include('partials/foot') %>
