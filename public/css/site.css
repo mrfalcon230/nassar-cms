@@ -1898,3 +1898,56 @@ html[dir='rtl'] .ng-drawer { inset-inline-start: auto; }
   .ng-wa-float svg { width: 28px; height: 28px; }
 }
 .ng-footer-lang { display: flex; justify-content: center; padding: 18px 0 6px; }
+
+/* --------------------------------------------------- header: 3 columns -- */
+.ng-bar-inner, .ng-ind-bar, .ng-min-bar, .ng-ed-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+.ng-brand { order: -1; flex: 0 0 auto; margin-inline-end: 4px; }
+.ng-nav, .ng-ind-nav, .ng-min-nav { order: 0; flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-start; gap: 2px; }
+.ng-bar-actions, .ng-ind-actions, .ng-min-actions { order: 3; flex: 0 0 auto; display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.ng-ed-date { order: 1; flex: 0 1 auto; }
+.ng-ed-mail { order: 3; flex: 0 0 auto; margin-inline-start: auto; }
+.ng-ed-nav { order: 0; }
+.ng-ed-burger { margin-inline-start: auto; }
+@media (max-width: 760px) {
+  .ng-bar-inner, .ng-ind-bar, .ng-min-bar, .ng-ed-top { gap: 10px; }
+  .ng-bar-actions, .ng-ind-actions, .ng-min-actions { margin-inline-start: auto; }
+  .ng-ed-date { display: none; }
+}
+
+/* --------------------------------------------- logo pinned to header edge -- */
+.ng-header .ng-bar-inner,
+.ng-header .ng-ind-bar,
+.ng-header .ng-min-bar,
+.ng-header .ng-ed-top {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.ng-header .ng-brand {
+  order: -1;
+  flex: 0 0 auto;
+  margin-inline-end: auto;
+  margin-inline-start: 0;
+}
+.ng-header .ng-nav, .ng-header .ng-ind-nav, .ng-header .ng-min-nav, .ng-header .ng-ed-nav {
+  order: 0;
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  margin: 0;
+}
+.ng-header .ng-bar-actions, .ng-header .ng-ind-actions, .ng-header .ng-min-actions {
+  order: 3;
+  flex: 0 0 auto;
+  margin-inline-start: 0;
+}
+.ng-header .ng-ed-date { order: 1; margin: 0; }
+.ng-header .ng-ed-mail { order: 3; margin-inline-start: 0; }
+.ng-header .ng-ed-burger { order: 3; margin-inline-start: 0; }

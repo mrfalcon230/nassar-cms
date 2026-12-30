@@ -9,6 +9,26 @@ const { loadUser } = require('./lib/auth');
 const helpers = require('./lib/helpers');
 const { all } = require('./lib/db');
 const i18n = require('./lib/i18n');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+
+function assetVersion() {
+    try {
+        const parts = ['public/css/site.css', 'public/css/admin.css', 'public/js/site.js', 'public/js/admin.js', 'public/js/blocks-editor.js']
+            .map((file) => {
+                try {
+                    const stat = fs.statSync(path.join(__dirname, file));
+                    return file + ':' + stat.size;
+                } catch (error) {
+                    return file + ':0';
+                }
+            });
+        return crypto.createHash('sha1').update(parts.join('|')).digest('hex').slice(0, 10);
+    } catch (error) {
+        return String(Date.now());
+    }
+}
+const ASSET_VERSION = assetVersion();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,7 +50,13 @@ app.use(
         secure: process.env.NODE_ENV === 'production',
     }),
 );
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+app.use(express.static(path.join(__dirname, 'public'), {
+    setHeaders: (res, filePath) => {
+        if (/\.(css|js|svg|woff2?|png|jpe?g|webp|gif)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+    },
+}));
 
 app.use(loadUser);
 
@@ -44,6 +70,10 @@ app.use((req, res, next) => {
     res.locals.tstr = (text) => i18n.tstr(lang, text);
     res.locals.whatsappLink = i18n.whatsappLink;
     res.locals.langSwitchUrl = (code) => '/lang/' + code + '?next=' + encodeURIComponent(req.originalUrl || '/');
+    res.locals.asset = ASSET_VERSION;
+    if (!req.path.startsWith('/css') && !req.path.startsWith('/js') && !req.path.startsWith('/media')) {
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
     next();
 });
 

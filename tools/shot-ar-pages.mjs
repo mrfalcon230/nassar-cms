@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 900 });
+await page.goto('https://ngapp-nu.vercel.app/lang/ar?next=/p/about', { waitUntil: 'networkidle0' });
+const text = await page.evaluate(() => document.body.innerText);
+const english = (text.match(/[A-Za-z]{4,}/g) || []);
+console.log('about AR english words:', JSON.stringify([...new Set(english)].slice(0, 12)));
+await page.screenshot({ path: '/downloads/ar-about.png' });
+await page.goto('https://ngapp-nu.vercel.app/blog', { waitUntil: 'networkidle0' });
+const blogText = await page.evaluate(() => document.body.innerText);
+console.log('blog AR english words:', JSON.stringify([...(new Set((blogText.match(/[A-Za-z]{5,}/g) || [])))].slice(0, 12)));
+await page.goto('https://ngapp-nu.vercel.app/blog/choosing-the-right-galvanized-wire', { waitUntil: 'networkidle0' });
+await page.screenshot({ path: '/downloads/ar-post.png' });
+await browser.close();
