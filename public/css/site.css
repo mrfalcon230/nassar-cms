@@ -1951,3 +1951,35 @@ html[dir='rtl'] .ng-drawer { inset-inline-start: auto; }
 .ng-header .ng-ed-date { order: 1; margin: 0; }
 .ng-header .ng-ed-mail { order: 3; margin-inline-start: 0; }
 .ng-header .ng-ed-burger { order: 3; margin-inline-start: 0; }
+
+/* -------------------------------------------------- mobile header guard -- */
+html, body { overflow-x: hidden; }
+.ng-header .ng-bar-inner, .ng-header .ng-ind-bar, .ng-header .ng-min-bar, .ng-header .ng-ed-top { min-width: 0; }
+.ng-header .ng-brand { min-width: 0; overflow: hidden; }
+@media (max-width: 959px) {
+  .ng-header .ng-nav,
+  .ng-header .ng-ind-nav,
+  .ng-header .ng-min-nav,
+  .ng-header .ng-ed-nav,
+  .ng-header .ng-ed-mail,
+  .ng-header .ng-ed-date,
+  .ng-header .ng-ind-phone { display: none !important; }
+  .ng-header .ng-burger { display: inline-flex !important; }
+  .ng-header .ng-ed-burger { display: block !important; width: auto; }
+  .ng-header .ng-brand { margin-inline-end: auto; }
+}
+@media (min-width: 960px) {
+  .ng-header .ng-burger { display: none !important; }
+  .ng-header .ng-ed-burger { display: none !important; }
+}
+
+/* --------------------------------------------- narrow screens: keep 1 row -- */
+@media (max-width: 520px) {
+  .ng-header .ng-brand .ng-logo-words { display: none; }
+  .ng-header .ng-brand { gap: 0; margin-inline-end: auto; }
+  .ng-header .ng-logo svg { width: 34px; height: 34px; }
+  .ng-header .ng-burger { width: 36px; height: 36px; }
+  .ng-header .ng-lang { min-height: 32px; }
+  .ng-header .ng-bar-actions, .ng-header .ng-ind-actions, .ng-header .ng-min-actions { gap: 6px; }
+  .ng-header .ng-cartbtn { padding: 6px 10px; }
+}
