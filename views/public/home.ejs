@@ -1,6 +1,48 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<main>
+<main class="ng-main ng-main--<%= theme %>">
+<% if (theme === 'editorial') { %>
+  <section class="ng-ed-hero">
+    <div class="ng-wrap">
+      <p class="ng-kicker">Since 1971 · Qalyubia, Egypt</p>
+      <h1 class="ng-ed-title"><%= s.tagline %>.</h1>
+      <p class="ng-ed-lede"><%= s.site_description %></p>
+      <div class="ng-ed-meta">
+        <span><%= categories.length %> product lines</span>
+        <span>Export to 30+ markets</span>
+        <a href="/products">Browse the range →</a>
+      </div>
+    </div>
+  </section>
+<% } else if (theme === 'industrial') { %>
+  <section class="ng-ind-hero">
+    <div class="ng-wrap">
+      <p class="ng-ind-eyebrow">EST. 1971 — WIRE · MESH · FASTENERS</p>
+      <h1 class="ng-ind-title"><%= s.tagline %></h1>
+      <p class="ng-ind-lede"><%= s.site_description %></p>
+      <div class="ng-ind-cta">
+        <a href="/products" class="ng-btn ng-btn--orange">See the product lines</a>
+        <a href="/contact" class="ng-btn ng-btn--ghost-light">Request a quote</a>
+      </div>
+    </div>
+    <div class="ng-ind-stats">
+      <div class="ng-wrap ng-ind-stats-inner">
+        <div><strong>55+</strong><span>years</span></div>
+        <div><strong><%= categories.length %></strong><span>product lines</span></div>
+        <div><strong>30+</strong><span>export markets</span></div>
+        <div><strong>1,000+</strong><span>industrial clients</span></div>
+      </div>
+    </div>
+  </section>
+<% } else if (theme === 'minimal') { %>
+  <section class="ng-min-hero">
+    <div class="ng-wrap">
+      <h1 class="ng-min-title"><%= s.tagline %>.</h1>
+      <p class="ng-min-lede"><%= s.site_description %></p>
+      <div class="ng-min-links"><a href="/products">Products</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div>
+    </div>
+  </section>
+<% } else { %>
   <section class="ng-hero">
     <div class="ng-wrap ng-hero-inner">
       <div class="ng-hero-copy">
@@ -23,8 +65,13 @@
       </div>
     </div>
   </section>
+<% } %>
 
-  <section class="ng-section">
+<% var order = theme === 'editorial' ? ['products','categories','posts'] : (theme === 'minimal' ? ['categories','products','posts'] : ['categories','products','posts']); %>
+
+<% order.forEach(function(block){ %>
+  <% if (block === 'categories') { %>
+  <section class="ng-section ng-section--<%= theme === 'minimal' ? 'plain' : 'plain' %>">
     <div class="ng-wrap">
       <div class="ng-sechead">
         <div>
@@ -34,38 +81,42 @@
         </div>
         <a href="/products" class="ng-arrowlink">All products →</a>
       </div>
-      <div class="ng-grid ng-grid--3">
-        <% categories.forEach(function(category){ %>
-          <a href="/products/<%= category.slug %>" class="ng-card ng-catcard">
-            <span class="ng-catcard-art"><%- include('partials/art', { kind: category.art || 'wire' }) %></span>
-            <span class="ng-catcard-body">
-              <span class="ng-catcard-name"><%= category.name %></span>
-              <span class="ng-catcard-tag"><%= category.tagline %></span>
-              <span class="ng-catcard-meta"><%= category.product_count %> products</span>
-            </span>
-          </a>
-        <% }) %>
-      </div>
+      <% if (theme === 'editorial') { %>
+        <ul class="ng-ed-list">
+          <% categories.forEach(function(category, index){ %>
+            <li><a href="/products/<%= category.slug %>"><span class="ng-ed-num"><%= String(index + 1).padStart(2, '0') %></span><span class="ng-ed-name"><%= category.name %></span><span class="ng-ed-tag"><%= category.tagline %></span><span class="ng-ed-count"><%= category.product_count %> products</span></a></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <div class="ng-grid ng-grid--3">
+          <% categories.forEach(function(category){ %>
+            <a href="/products/<%= category.slug %>" class="ng-card ng-catcard ng-catcard--<%= theme %>">
+              <span class="ng-catcard-art"><%- include('partials/art', { kind: category.art || 'wire' }) %></span>
+              <span class="ng-catcard-body">
+                <span class="ng-catcard-name"><%= category.name %></span>
+                <span class="ng-catcard-tag"><%= category.tagline %></span>
+                <span class="ng-catcard-meta"><%= category.product_count %> products</span>
+              </span>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
     </div>
   </section>
+  <% } %>
 
-  <% if (featured.length) { %>
+  <% if (block === 'products' && featured.length) { %>
   <section class="ng-section ng-section--cream">
     <div class="ng-wrap">
       <div class="ng-sechead">
-        <div>
-          <p class="ng-kicker">Selected products</p>
-          <h2 class="ng-h2">Most ordered this season</h2>
-        </div>
+        <div><p class="ng-kicker">Selected products</p><h2 class="ng-h2">Most ordered this season</h2></div>
         <a href="/products" class="ng-arrowlink">Browse the range →</a>
       </div>
       <div class="ng-grid ng-grid--3">
         <% featured.forEach(function(product){ %>
-          <article class="ng-card ng-prodcard">
+          <article class="ng-card ng-prodcard ng-prodcard--<%= theme %>">
             <a href="/product/<%= product.slug %>" class="ng-prodcard-top">
-              <span class="ng-prodcard-art">
-                <% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= product.name %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: product.category_art || 'wire' }) %><% } %>
-              </span>
+              <span class="ng-prodcard-art"><% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= product.name %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: product.category_art || 'wire' }) %><% } %></span>
               <span class="ng-prodcard-name"><%= product.name %></span>
               <span class="ng-prodcard-blurb"><%= product.blurb %></span>
             </a>
@@ -83,15 +134,11 @@
   </section>
   <% } %>
 
-  <% if (posts.length) { %>
+  <% if (block === 'posts' && posts.length) { %>
   <section class="ng-section">
     <div class="ng-wrap">
       <div class="ng-sechead">
-        <div>
-          <p class="ng-kicker">From the blog</p>
-          <h2 class="ng-h2">Notes from the plant</h2>
-          <p class="ng-secintro">Product guides, project notes and what we learn on site.</p>
-        </div>
+        <div><p class="ng-kicker">From the blog</p><h2 class="ng-h2">Notes from the plant</h2><p class="ng-secintro">Product guides, project notes and what we learn on site.</p></div>
         <a href="/blog" class="ng-arrowlink">All articles →</a>
       </div>
       <div class="ng-grid ng-grid--3">
@@ -111,5 +158,6 @@
     </div>
   </section>
   <% } %>
+<% }) %>
 </main>
 <%- include('partials/footer') %>

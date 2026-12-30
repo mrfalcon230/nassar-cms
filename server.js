@@ -38,6 +38,8 @@ app.use(async (req, res, next) => {
         const settings = await helpers.settings();
         const nav = await all('SELECT * FROM nav_items WHERE visible = 1 ORDER BY position, label');
         res.locals.s = settings;
+        const { themeOf } = require('./lib/themes');
+        res.locals.theme = themeOf(settings.theme);
         res.locals.nav = {
             header: nav.filter((item) => item.location === 'header'),
             footer_company: nav.filter((item) => item.location === 'footer_company'),

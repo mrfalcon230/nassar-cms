@@ -734,10 +734,13 @@ const SETTING_FIELDS = [
     ['quote_notice', 'Quote page notice'],
 ];
 
+const THEME_FIELD = 'theme';
+
 router.get('/settings', requireArea('settings'), async (req, res, next) => {
     try {
         const current = await settings();
-        res.render('admin/settings', { title: 'Settings', current, fields: SETTING_FIELDS });
+        const { THEMES } = require('../lib/themes');
+        res.render('admin/settings', { title: 'Settings', current, fields: SETTING_FIELDS, themes: THEMES });
     } catch (error) {
         next(error);
     }
@@ -749,6 +752,8 @@ router.post('/settings', requireArea('settings'), async (req, res, next) => {
         for (const [key] of SETTING_FIELDS) {
             await setSetting(key, String(req.body[key] ?? '').trim());
         }
+        const { IDS } = require('../lib/themes');
+        if (IDS.includes(String(req.body.theme || ''))) await setSetting(THEME_FIELD, String(req.body.theme));
         clearSettingsCache();
         flash(req, 'ok', 'Settings saved.');
         res.redirect('/admin/settings');
