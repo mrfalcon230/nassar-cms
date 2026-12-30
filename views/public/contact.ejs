@@ -18,8 +18,13 @@
           <p class="ng-body"><%= s.email %><br><%= s.sales_email %></p>
         </a>
         <div class="ng-card ng-pad ng-contact">
-          <h3 class="ng-h3">Plant</h3>
+          <h3 class="ng-h3"><%= t('label.address') %></h3>
           <p class="ng-body"><%= s.address %></p>
+        </div>
+        <div class="ng-card ng-pad ng-contact">
+          <h3 class="ng-h3"><%= t('cta.whatsappShort') %></h3>
+          <p class="ng-body"><%= t('label.quoteBody') %></p>
+          <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--block' }) %>
         </div>
       </div>
     </div>

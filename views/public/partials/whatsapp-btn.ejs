@@ -1,0 +1,7 @@
+<% var waHref = whatsappLink(s.whatsapp_number, typeof waText !== 'undefined' && waText ? waText : (s.site_name + ' — ' + (t('cta.whatsapp')))); %>
+<% if (waHref) { %>
+<a class="ng-wa-btn <%= typeof waClass !== 'undefined' ? waClass : '' %>" href="<%= waHref %>" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.2c-.2-.3 0-.5.1-.6l.6-.7c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.2 6.2 0 0 0 1.3 3.3 13.9 13.9 0 0 0 5.4 4.8 6 6 0 0 0 3.6.7 3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  <span><%= t('cta.whatsappShort') %></span>
+</a>
+<% } %>

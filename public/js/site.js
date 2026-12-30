@@ -237,3 +237,30 @@ document.addEventListener('click', function (event) {
   tabs.querySelectorAll('.ng-b-tab').forEach(function (b) { b.classList.toggle('is-on', b === button); });
   tabs.querySelectorAll('.ng-b-tabpanel').forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-panel') === index); });
 });
+
+/* hero slideshow */
+(function () {
+  var wrap = document.querySelector('.ng-hero-media--slides');
+  if (!wrap) return;
+  var slides = wrap.querySelectorAll('.ng-slide');
+  if (slides.length < 2) return;
+  var index = 0;
+  setInterval(function () {
+    slides[index].classList.remove('is-on');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('is-on');
+  }, 5200);
+})();
+
+/* reveal on scroll */
+(function () {
+  var items = document.querySelectorAll('.ng-section, .ng-card, .ng-prodcard, .ng-catcard');
+  if (!items.length || !('IntersectionObserver' in window)) return;
+  items.forEach(function (item) { item.classList.add('ng-reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  items.forEach(function (item) { io.observe(item); });
+})();

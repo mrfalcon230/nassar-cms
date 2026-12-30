@@ -8,7 +8,7 @@
       <% items.forEach(function(item){ %>
         <tr>
           <td data-label="Where"><span class="ad-badge"><%= item.location %></span><input type="hidden" name="id" value="<%= item.id %>"></td>
-          <td data-label="Label"><input name="label_<%= item.id %>" value="<%= item.label %>"></td>
+          <td data-label="Label"><input name="label_<%= item.id %>" value="<%= item.label %>"><input name="label_ar_<%= item.id %>" dir="rtl" placeholder="بالعربي" value="<%= item.label_ar || '' %>"></td>
           <td data-label="URL"><input name="url_<%= item.id %>" value="<%= item.url %>"></td>
           <td data-label="Order"><input class="ad-input-xs" type="number" name="position_<%= item.id %>" value="<%= item.position %>"></td>
           <td data-label="Visible"><input type="checkbox" name="visible_<%= item.id %>" value="1" <%= item.visible ? 'checked' : '' %>></td>

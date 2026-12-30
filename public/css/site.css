@@ -1744,3 +1744,80 @@ a.ng-chip { text-decoration: none; }
 .ng-b-divider { height: 1px; background: rgba(90, 26, 38, .16); margin: 32px 0; }
 .ng-b-html { line-height: 1.7; }
 .ng-previewbar { background: var(--ng-maroon); color: #fff; text-align: center; padding: 10px; font-size: .9rem; }
+
+/* ------------------------------------------------------ language + tools -- */
+.ng-lang { display: inline-flex; align-items: center; gap: 2px; border: 1px solid rgba(90, 26, 38, .18); border-radius: 999px; padding: 2px; }
+.ng-lang a { padding: 3px 8px; border-radius: 999px; font-size: .75rem; text-decoration: none; color: inherit; opacity: .6; }
+.ng-lang a.is-on { background: rgba(90, 26, 38, .1); opacity: 1; font-weight: 700; }
+.ng-header--industrial .ng-lang, .ng-footer--industrial .ng-lang { border-color: rgba(255, 255, 255, .25); color: #fff; }
+.ng-header--industrial .ng-lang a.is-on { background: rgba(255, 255, 255, .16); }
+
+.ng-wa-btn { display: inline-flex; align-items: center; gap: 7px; background: #25d366; color: #08301a; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 9px 14px; font-size: .82rem; box-shadow: 0 6px 18px rgba(37, 211, 102, .25); transition: transform .18s ease, box-shadow .18s ease; }
+.ng-wa-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(37, 211, 102, .32); }
+.ng-wa-btn--mini { padding: 7px 11px; font-size: .75rem; }
+.ng-wa-btn--mini span { display: none; }
+@media (min-width: 900px) { .ng-wa-btn--mini span { display: inline; } }
+.ng-wa-btn--block { margin-top: 10px; justify-content: center; }
+.ng-wa-float { position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; justify-content: center; padding: 0; box-shadow: 0 10px 26px rgba(0, 0, 0, .25); }
+.ng-wa-float span { display: none; }
+
+/* ------------------------------------------------------------ hero media -- */
+.ng-hero { position: relative; overflow: hidden; }
+.ng-hero-media { position: absolute; inset: 0; z-index: 0; }
+.ng-hero-media video, .ng-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ng-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(58, 12, 20, .92) 0%, rgba(58, 12, 20, .78) 45%, rgba(58, 12, 20, .45) 100%); }
+.ng-hero-media--slides { position: relative; }
+.ng-hero--media .ng-hero-media { position: absolute; }
+.ng-hero--media .ng-hero-inner { position: relative; z-index: 1; }
+.ng-hero--media .ng-hero-art { display: none; }
+.ng-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.ng-slide.is-on { opacity: 1; }
+.ng-hero-media--kenburns .ng-slide.is-on { animation: ngKen 14s ease-in-out both; }
+@keyframes ngKen { from { transform: scale(1); } to { transform: scale(1.09); } }
+.ng-hero-media--slides { position: absolute; inset: 0; }
+.ng-hero-media--slides img { position: absolute; inset: 0; }
+.ng-ed-hero .ng-hero-media, .ng-ind-hero .ng-hero-media, .ng-min-hero .ng-hero-media { position: relative; height: 260px; border-radius: 14px; overflow: hidden; margin-top: 22px; }
+.ng-ed-hero .ng-hero-media::after, .ng-ind-hero .ng-hero-media::after, .ng-min-hero .ng-hero-media::after { display: none; }
+
+/* --------------------------------------------------------- micro-motion -- */
+.ng-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.ng-reveal.is-in { opacity: 1; transform: none; }
+.ng-card, .ng-prodcard, .ng-catcard { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ng-card:hover, .ng-prodcard:hover, .ng-catcard:hover { transform: translateY(-3px); }
+.ng-btn, .ng-arrowlink { transition: transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease; }
+.ng-btn:hover { transform: translateY(-1px); }
+.ng-h1, .ng-hero-title, .ng-ed-title, .ng-ind-title, .ng-min-title { letter-spacing: -.02em; }
+.ng-hero-title { text-wrap: balance; }
+
+/* ------------------------------------------------------------------ rtl -- */
+html[dir='rtl'] .ng-nav, html[dir='rtl'] .ng-ind-nav, html[dir='rtl'] .ng-min-nav, html[dir='rtl'] .ng-ed-nav { direction: rtl; }
+html[dir='rtl'] .ng-b-quote { border-left: 0; border-right: 4px solid var(--ng-orange); }
+html[dir='rtl'] .ng-hero-media::after { background: linear-gradient(260deg, rgba(58, 12, 20, .92) 0%, rgba(58, 12, 20, .78) 45%, rgba(58, 12, 20, .45) 100%); }
+html[dir='rtl'] body { font-family: 'Cairo', 'Tajawal', system-ui, sans-serif; }
+html[dir='rtl'] .ng-h1, html[dir='rtl'] .ng-h2, html[dir='rtl'] .ng-hero-title { font-family: 'Cairo', system-ui, sans-serif; }
+html[dir='rtl'] .ng-ed-num { margin-inline-end: 14px; }
+
+/* --------------------------------------------------------- living hero -- */
+.ng-hero::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  background:
+    radial-gradient(38% 44% at 18% 28%, rgba(255, 105, 0, .22), transparent 70%),
+    radial-gradient(34% 40% at 78% 68%, rgba(120, 24, 40, .35), transparent 72%);
+  animation: ngDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes ngDrift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+.ng-hero .ng-hero-art svg { animation: ngFloat 9s ease-in-out infinite; }
+@keyframes ngFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1.2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ng-hero::before, .ng-hero .ng-hero-art svg, .ng-hero-media--kenburns .ng-slide.is-on { animation: none; }
+}

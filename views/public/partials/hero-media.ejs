@@ -1,0 +1,12 @@
+<% var video = (s.hero_video || '').trim(); var slides = (s.hero_slides || '').split(/[\s,]+/).filter(Boolean); var anim = s.hero_animation || 'kenburns'; %>
+<% if (video) { %>
+  <div class="ng-hero-media ng-hero-media--video">
+    <video autoplay muted loop playsinline preload="metadata" poster="<%= s.hero_poster ? mediaUrl(s.hero_poster) : '' %>">
+      <source src="<%= video %>">
+    </video>
+  </div>
+<% } else if (slides.length) { %>
+  <div class="ng-hero-media ng-hero-media--slides ng-hero-media--<%= anim %>" data-slides="<%= slides.length %>">
+    <% slides.forEach(function(id, i){ %><img class="ng-slide <%= i === 0 ? 'is-on' : '' %>" src="<%= /^https?:/.test(id) ? id : mediaUrl(id) %>" alt="" loading="<%= i === 0 ? 'eager' : 'lazy' %>"><% }) %>
+  </div>
+<% } %>

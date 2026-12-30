@@ -5,6 +5,7 @@
     <section class="ad-card">
       <h2>Page</h2>
       <label class="ad-field"><span>Title</span><input name="title" value="<%= page ? page.title : '' %>" required></label>
+      <label class="ad-field"><span>Title (Arabic)</span><input name="title_ar" dir="rtl" value="<%= page ? (page.title_ar || '') : '' %>"></label>
       <label class="ad-field"><span>Slug</span><input name="slug" value="<%= page ? page.slug : '' %>" placeholder="auto from the title"></label>
       <label class="ad-check"><input type="checkbox" name="published" value="1" <%= !page || page.published ? 'checked' : '' %>> Published</label>
     </section>
@@ -32,6 +33,7 @@
       </div>
       <div class="ad-editor-area" contenteditable="true" data-editor-area><%- page ? page.body : '' %></div>
       <textarea name="body" hidden data-editor-input><%= page ? page.body : '' %></textarea>
+      <label class="ad-field ad-mt"><span>Arabic body (HTML)</span><textarea name="body_ar" rows="5" dir="rtl"><%= page ? (page.body_ar || '') : '' %></textarea></label>
       <input type="file" accept="image/*" hidden data-editor-file>
     </div>
   </section>

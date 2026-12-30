@@ -5,6 +5,7 @@
     <section class="ad-card">
       <h2>Details</h2>
       <label class="ad-field"><span>Name</span><input name="name" value="<%= product ? product.name : '' %>" required></label>
+      <label class="ad-field"><span>Name (Arabic)</span><input name="name_ar" value="<%= product ? (product.name_ar || '') : '' %>" dir="rtl" placeholder="الاسم بالعربي"></label>
       <label class="ad-field"><span>Slug (URL)</span><input name="slug" value="<%= product ? product.slug : '' %>" placeholder="auto from the name"></label>
       <label class="ad-field"><span>Product line</span>
         <select name="category_id">
@@ -15,6 +16,7 @@
         </select>
       </label>
       <label class="ad-field"><span>Short description</span><textarea name="blurb" rows="4"><%= product ? product.blurb : '' %></textarea></label>
+      <label class="ad-field"><span>Short description (Arabic)</span><textarea name="blurb_ar" rows="4" dir="rtl"><%= product ? (product.blurb_ar || '') : '' %></textarea></label>
       <label class="ad-field"><span>Image (media ID, optional)</span>
         <input name="image_id" value="<%= product && product.image ? product.image : '' %>" placeholder="upload in Media, then paste the ID">
       </label>

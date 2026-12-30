@@ -19,6 +19,15 @@
     </div>
   </section>
   <section class="ad-card">
+    <h2>Hero media &amp; WhatsApp</h2>
+    <p class="ad-muted">The hero can run a video or a slideshow of images. Leave the video empty and add slide IDs (or full image URLs) for an animated hero. The WhatsApp number is used by the header button, the floating button and every product page.</p>
+    <div class="ad-grid ad-grid--2">
+      <% fields.slice(14).forEach(function(field){ %>
+        <label class="ad-field"><span><%= field[1] %></span><input name="<%= field[0] %>" value="<%= current[field[0]] || '' %>"></label>
+      <% }) %>
+    </div>
+  </section>
+  <section class="ad-card">
     <h2>Theme</h2>
     <p class="ad-muted">Each theme changes the header, the home page section order, the product cards and the footer across the whole site.</p>
     <div class="ad-theme-grid">

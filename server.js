@@ -8,6 +8,7 @@ const { migrate } = require('./lib/schema');
 const { loadUser } = require('./lib/auth');
 const helpers = require('./lib/helpers');
 const { all } = require('./lib/db');
+const i18n = require('./lib/i18n');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +33,18 @@ app.use(
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
 app.use(loadUser);
+
+// language: cookie-driven, English by default
+app.use((req, res, next) => {
+    const lang = i18n.normalize(req.session && req.session.lang);
+    res.locals.lang = lang;
+    res.locals.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    res.locals.t = (key) => i18n.t(lang, key);
+    res.locals.pick = (row, field) => i18n.pick(row, field, lang);
+    res.locals.whatsappLink = i18n.whatsappLink;
+    res.locals.langSwitchUrl = (code) => '/lang/' + code + '?next=' + encodeURIComponent(req.originalUrl || '/');
+    next();
+});
 
 let ready = null;
 function ensureReady() {

@@ -180,6 +180,15 @@ router.get('/blog/:slug', async (req, res, next) => {
     }
 });
 
+/* ------------------------------------------------------------- language -- */
+
+router.get('/lang/:code', (req, res) => {
+    const code = req.params.code === 'ar' ? 'ar' : 'en';
+    if (req.session) req.session.lang = code;
+    const next = String(req.query.next || '/');
+    res.redirect(next.startsWith('/') ? next : '/');
+});
+
 /* ------------------------------------------------------------------ pages -- */
 
 router.get('/p/:slug', async (req, res, next) => {
@@ -189,7 +198,7 @@ router.get('/p/:slug', async (req, res, next) => {
         const { renderBlocks } = require('../lib/blocks');
         const body = page.blocks
             ? await renderBlocks(page.blocks, { mediaUrl: res.locals.mediaUrl, query: all, csrf: res.locals.csrf, settings: res.locals.s })
-            : page.body;
+            : (res.locals.lang === 'ar' && page.body_ar ? page.body_ar : page.body);
         res.render('public/page', { title: page.title, page: Object.assign({}, page, { body }) });
     } catch (error) {
         next(error);

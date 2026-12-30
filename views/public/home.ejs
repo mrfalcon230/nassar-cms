@@ -4,13 +4,14 @@
 <% if (theme === 'editorial') { %>
   <section class="ng-ed-hero">
     <div class="ng-wrap">
-      <p class="ng-kicker">Since 1971 · Qalyubia, Egypt</p>
+      <p class="ng-kicker"><%= t('label.since') %></p>
       <h1 class="ng-ed-title"><%= s.tagline %>.</h1>
       <p class="ng-ed-lede"><%= s.site_description %></p>
+      <%- include('hero-media') %>
       <div class="ng-ed-meta">
-        <span><%= categories.length %> product lines</span>
+        <span><%= categories.length %> <%= t('label.lines') %></span>
         <span>Export to 30+ markets</span>
-        <a href="/products">Browse the range →</a>
+        <a href="/products"><%= t('cta.viewProducts') %> →</a>
       </div>
     </div>
   </section>
@@ -21,16 +22,16 @@
       <h1 class="ng-ind-title"><%= s.tagline %></h1>
       <p class="ng-ind-lede"><%= s.site_description %></p>
       <div class="ng-ind-cta">
-        <a href="/products" class="ng-btn ng-btn--orange">See the product lines</a>
-        <a href="/contact" class="ng-btn ng-btn--ghost-light">Request a quote</a>
+        <a href="/products" class="ng-btn ng-btn--orange"><%= t('cta.products') %></a>
+        <a href="/contact" class="ng-btn ng-btn--ghost-light"><%= t('cta.quote') %></a>
       </div>
     </div>
     <div class="ng-ind-stats">
       <div class="ng-wrap ng-ind-stats-inner">
-        <div><strong>55+</strong><span>years</span></div>
-        <div><strong><%= categories.length %></strong><span>product lines</span></div>
-        <div><strong>30+</strong><span>export markets</span></div>
-        <div><strong>1,000+</strong><span>industrial clients</span></div>
+        <div><strong>55+</strong><span><%= t('label.years') %></span></div>
+        <div><strong><%= categories.length %></strong><span><%= t('label.lines') %></span></div>
+        <div><strong>30+</strong><span><%= t('label.markets') %></span></div>
+        <div><strong>1,000+</strong><span><%= t('label.clients') %></span></div>
       </div>
     </div>
   </section>
@@ -39,29 +40,31 @@
     <div class="ng-wrap">
       <h1 class="ng-min-title"><%= s.tagline %>.</h1>
       <p class="ng-min-lede"><%= s.site_description %></p>
-      <div class="ng-min-links"><a href="/products">Products</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div>
+      <%- include('hero-media') %>
+      <div class="ng-min-links"><a href="/products"><%= t('cta.allProducts') %></a><a href="/blog"><%= t('label.posts') %></a><a href="/contact"><%= t('label.contactTitle') %></a></div>
     </div>
   </section>
 <% } else { %>
-  <section class="ng-hero">
+  <section class="ng-hero<%= (s.hero_video || s.hero_slides) ? ' ng-hero--media' : '' %>">
+    <%- include('hero-media') %>
     <div class="ng-wrap ng-hero-inner">
       <div class="ng-hero-copy">
-        <p class="ng-kicker ng-kicker--light">Since 1971 · Made in Egypt</p>
+        <p class="ng-kicker ng-kicker--light"><%= t('label.since') %></p>
         <h1 class="ng-hero-title"><%= s.tagline %>.</h1>
         <p class="ng-hero-text"><%= s.site_description %></p>
         <div class="ng-hero-actions">
-          <a href="/products" class="ng-btn ng-btn--orange">Explore products →</a>
-          <a href="/p/about" class="ng-btn ng-btn--ghost-light">About the group</a>
+          <a href="/products" class="ng-btn ng-btn--orange"><%= t('cta.explore') %> →</a>
+          <a href="/p/about" class="ng-btn ng-btn--ghost-light"><%= t('cta.about') %></a>
         </div>
       </div>
       <div class="ng-hero-art"><%- include('partials/art', { kind: 'wire' }) %></div>
     </div>
     <div class="ng-stats">
       <div class="ng-wrap ng-stats-inner">
-        <div class="ng-stat"><span class="ng-stat-value">55+</span><span class="ng-stat-label">Years in wire</span></div>
-        <div class="ng-stat"><span class="ng-stat-value"><%= categories.length %></span><span class="ng-stat-label">Product lines</span></div>
-        <div class="ng-stat"><span class="ng-stat-value">30+</span><span class="ng-stat-label">Export markets</span></div>
-        <div class="ng-stat"><span class="ng-stat-value">1,000+</span><span class="ng-stat-label">Industrial clients</span></div>
+        <div class="ng-stat"><span class="ng-stat-value">55+</span><span class="ng-stat-label"><%= t('label.years') %></span></div>
+        <div class="ng-stat"><span class="ng-stat-value"><%= categories.length %></span><span class="ng-stat-label"><%= t('label.lines') %></span></div>
+        <div class="ng-stat"><span class="ng-stat-value">30+</span><span class="ng-stat-label"><%= t('label.markets') %></span></div>
+        <div class="ng-stat"><span class="ng-stat-value">1,000+</span><span class="ng-stat-label"><%= t('label.clients') %></span></div>
       </div>
     </div>
   </section>
@@ -75,16 +78,16 @@
     <div class="ng-wrap">
       <div class="ng-sechead">
         <div>
-          <p class="ng-kicker">Product lines</p>
-          <h2 class="ng-h2">What we make</h2>
+          <p class="ng-kicker"><%= t('label.productLines') %></p>
+          <h2 class="ng-h2"><%= t('label.whatWeMake') %></h2>
           <p class="ng-secintro">Six lines, one quality system. Everything below is produced or finished in our own plants in Qalyubia.</p>
         </div>
-        <a href="/products" class="ng-arrowlink">All products →</a>
+        <a href="/products" class="ng-arrowlink"><%= t('cta.allProducts') %> →</a>
       </div>
       <% if (theme === 'editorial') { %>
         <ul class="ng-ed-list">
           <% categories.forEach(function(category, index){ %>
-            <li><a href="/products/<%= category.slug %>"><span class="ng-ed-num"><%= String(index + 1).padStart(2, '0') %></span><span class="ng-ed-name"><%= category.name %></span><span class="ng-ed-tag"><%= category.tagline %></span><span class="ng-ed-count"><%= category.product_count %> products</span></a></li>
+            <li><a href="/products/<%= category.slug %>"><span class="ng-ed-num"><%= String(index + 1).padStart(2, '0') %></span><span class="ng-ed-name"><%= pick(category, "name") %></span><span class="ng-ed-tag"><%= category.tagline %></span><span class="ng-ed-count"><%= category.product_count %> products</span></a></li>
           <% }) %>
         </ul>
       <% } else { %>
@@ -93,7 +96,7 @@
             <a href="/products/<%= category.slug %>" class="ng-card ng-catcard ng-catcard--<%= theme %>">
               <span class="ng-catcard-art"><%- include('partials/art', { kind: category.art || 'wire' }) %></span>
               <span class="ng-catcard-body">
-                <span class="ng-catcard-name"><%= category.name %></span>
+                <span class="ng-catcard-name"><%= pick(category, "name") %></span>
                 <span class="ng-catcard-tag"><%= category.tagline %></span>
                 <span class="ng-catcard-meta"><%= category.product_count %> products</span>
               </span>
@@ -109,7 +112,7 @@
   <section class="ng-section ng-section--cream">
     <div class="ng-wrap">
       <div class="ng-sechead">
-        <div><p class="ng-kicker">Selected products</p><h2 class="ng-h2">Most ordered this season</h2></div>
+        <div><p class="ng-kicker"><%= t('label.selected') %></p><h2 class="ng-h2"><%= t('label.mostOrdered') %></h2></div>
         <a href="/products" class="ng-arrowlink">Browse the range →</a>
       </div>
       <div class="ng-grid ng-grid--3">
@@ -117,14 +120,14 @@
           <article class="ng-card ng-prodcard ng-prodcard--<%= theme %>">
             <a href="/product/<%= product.slug %>" class="ng-prodcard-top">
               <span class="ng-prodcard-art"><% if (product.image) { %><img src="/media/<%= product.image %>" alt="<%= product.name %>" loading="lazy"><% } else { %><%- include('partials/art', { kind: product.category_art || 'wire' }) %><% } %></span>
-              <span class="ng-prodcard-name"><%= product.name %></span>
-              <span class="ng-prodcard-blurb"><%= product.blurb %></span>
+              <span class="ng-prodcard-name"><%= pick(product, "name") %></span>
+              <span class="ng-prodcard-blurb"><%= pick(product, "blurb") %></span>
             </a>
             <div class="ng-prodcard-foot">
               <span class="ng-chip"><%= product.category_name || 'Product' %></span>
               <div class="ng-prodcard-actions">
-                <a href="/product/<%= product.slug %>" class="ng-textlink">Details</a>
-                <button type="button" class="ng-btn ng-btn--small" data-add="<%= product.slug %>" data-name="<%= product.name %>">Add to quote</button>
+                <a href="/product/<%= product.slug %>" class="ng-textlink"><%= t('cta.details') %></a>
+                <button type="button" class="ng-btn ng-btn--small" data-add="<%= product.slug %>" data-name="<%= pick(product, "name") %>"><%= t('cta.addQuote') %></button>
               </div>
             </div>
           </article>
@@ -138,8 +141,8 @@
   <section class="ng-section">
     <div class="ng-wrap">
       <div class="ng-sechead">
-        <div><p class="ng-kicker">From the blog</p><h2 class="ng-h2">Notes from the plant</h2><p class="ng-secintro">Product guides, project notes and what we learn on site.</p></div>
-        <a href="/blog" class="ng-arrowlink">All articles →</a>
+        <div><p class="ng-kicker"><%= t('label.posts') %></p><h2 class="ng-h2"><%= t('label.latestPosts') %></h2><p class="ng-secintro">Product guides, project notes and what we learn on site.</p></div>
+        <a href="/blog" class="ng-arrowlink"><%= t('cta.allPosts') %> →</a>
       </div>
       <div class="ng-grid ng-grid--3">
         <% posts.forEach(function(post){ %>
@@ -148,7 +151,7 @@
               <% if (post.cover_image) { %><span class="ng-postcard-media"><img src="/media/<%= post.cover_image %>" alt="<%= post.title %>" loading="lazy"></span><% } %>
               <span class="ng-postcard-body">
                 <span class="ng-role"><%= h.fmtDate(post.published_at || post.created_at) %></span>
-                <span class="ng-postcard-title"><%= post.title %></span>
+                <span class="ng-postcard-title"><%= pick(post, "title") %></span>
                 <span class="ng-postcard-excerpt"><%= post.excerpt %></span>
               </span>
             </a>

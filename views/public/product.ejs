@@ -4,7 +4,7 @@
   <nav class="ng-crumb" aria-label="Breadcrumb">
     <a href="/products">Products</a><span class="ng-crumb-sep">/</span>
     <% if (product.category_slug) { %><a href="/products/<%= product.category_slug %>"><%= product.category_name %></a><span class="ng-crumb-sep">/</span><% } %>
-    <span><%= product.name %></span>
+    <span><%= pick(product, "name") %></span>
   </nav>
   <section class="ng-section">
     <div class="ng-wrap">
@@ -14,22 +14,23 @@
         </div>
         <div class="ng-product-body">
           <p class="ng-kicker"><%= product.category_name || 'Product' %></p>
-          <h1 class="ng-h1 ng-h1--small"><%= product.name %></h1>
-          <p class="ng-body ng-body--lead"><%= product.blurb %></p>
+          <h1 class="ng-h1 ng-h1--small"><%= pick(product, "name") %></h1>
+          <p class="ng-body ng-body--lead"><%= pick(product, "blurb") %></p>
           <% if (specs.length) { %>
             <dl class="ng-facts ng-facts--product">
               <% specs.forEach(function(spec){ %><div><dt><%= spec.label %></dt><dd><%= spec.value %></dd></div><% }) %>
             </dl>
           <% } %>
-          <p class="ng-price-note">Prices on request. Minimum order and lead time depend on gauge and quantity.</p>
+          <p class="ng-price-note"><%= t('label.pricesOnRequest') %>. <%= t('label.minOrder') %></p>
           <div class="ng-buy">
             <div class="ng-qty" role="group" aria-label="Quantity">
               <button type="button" data-qty-down aria-label="Less">−</button>
               <span data-qty-value>1</span>
               <button type="button" data-qty-up aria-label="More">+</button>
             </div>
-            <button type="button" class="ng-btn ng-btn--orange" data-add="<%= product.slug %>" data-name="<%= product.name %>" data-qty-source>Add to quote request</button>
-            <a href="/cart" class="ng-btn ng-btn--quiet">View list</a>
+            <button type="button" class="ng-btn ng-btn--orange" data-add="<%= product.slug %>" data-name="<%= pick(product, "name") %>" data-qty-source><%= t('cta.addQuote') %></button>
+            <a href="/cart" class="ng-btn ng-btn--quiet"><%= t('label.list') %></a>
+            <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--block', waText: (pick(product, "name") + " — " + s.site_name) }) %>
           </div>
         </div>
       </div>
@@ -38,7 +39,7 @@
   <% if (specs.length) { %>
   <section class="ng-section ng-section--cream">
     <div class="ng-wrap">
-      <div class="ng-sechead"><div><p class="ng-kicker">Specification</p><h2 class="ng-h2">What we hold to</h2></div></div>
+      <div class="ng-sechead"><div><p class="ng-kicker"><%= t('label.specification') %></p><h2 class="ng-h2"><%= t('label.whatWeMake') %></h2></div></div>
       <div class="ng-grid ng-grid--3">
         <% specs.forEach(function(spec){ %>
           <div class="ng-card ng-pad ng-spec"><p class="ng-role"><%= spec.label %></p><p class="ng-spec-value"><%= spec.value %></p></div>

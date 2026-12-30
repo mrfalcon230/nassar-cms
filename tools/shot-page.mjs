@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 900 });
+await page.goto('https://ngapp-nu.vercel.app/p/export-packing', { waitUntil: 'networkidle0' });
+const html = await page.content();
+console.log('heading:', html.includes('Packed to arrive as it left'));
+console.log('text:', html.includes('match the heat number on arrival'));
+console.log('products:', html.includes('ng-b-products'));
+console.log('count cards:', (html.match(/ng-b-product"/g)||[]).length);
+await page.screenshot({ path: '/downloads/blocks-page-desktop.png', fullPage: false });
+await page.setViewport({ width: 390, height: 844 });
+await page.reload({ waitUntil: 'networkidle0' });
+await page.screenshot({ path: '/downloads/blocks-page-mobile2.png', fullPage: false });
+await browser.close();

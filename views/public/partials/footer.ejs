@@ -4,15 +4,15 @@
     <p class="ng-ed-footmark"><%= s.site_name %></p>
     <div class="ng-ed-foot-grid">
       <div>
-        <p class="ng-footer-head">Company</p>
-        <nav class="ng-footer-links"><% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %></nav>
+        <p class="ng-footer-head"><%= t('label.company') %></p>
+        <nav class="ng-footer-links"><% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %></nav>
       </div>
       <div>
-        <p class="ng-footer-head">More</p>
-        <nav class="ng-footer-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %></nav>
+        <p class="ng-footer-head"><%= t('label.more') %></p>
+        <nav class="ng-footer-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %></nav>
       </div>
       <div>
-        <p class="ng-footer-head">Contact</p>
+        <p class="ng-footer-head"><%= t('label.contactTitle') %></p>
         <ul class="ng-footer-list">
           <li><%= s.address %></li>
           <li><a href="tel:<%= (s.phone || '').replace(/\s/g, '') %>"><%= s.phone %></a></li>
@@ -20,7 +20,7 @@
         </ul>
       </div>
     </div>
-    <p class="ng-ed-fine">© <%= year %> <%= s.site_legal %> · <%= s.footer_note %></p>
+    <p class="ng-ed-fine">© <%= year %> <%= s.site_legal %> · <%= t('label.footerNote') %></p>
   </div>
 </footer>
 <% } else if (theme === 'industrial') { %>
@@ -33,15 +33,15 @@
         <p class="ng-ind-foot-contact"><%= s.phone %> · <%= s.email %></p>
       </div>
       <div>
-        <p class="ng-footer-head">Product lines</p>
-        <nav class="ng-footer-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %></nav>
+        <p class="ng-footer-head"><%= t('label.productLines') %></p>
+        <nav class="ng-footer-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %></nav>
       </div>
       <div>
-        <p class="ng-footer-head">Company</p>
-        <nav class="ng-footer-links"><% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %></nav>
+        <p class="ng-footer-head"><%= t('label.company') %></p>
+        <nav class="ng-footer-links"><% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %></nav>
       </div>
       <div>
-        <p class="ng-footer-head">Plant</p>
+        <p class="ng-footer-head"><%= t('label.address') %></p>
         <ul class="ng-footer-list"><li><%= s.address %></li><li><%= s.hours %></li></ul>
       </div>
     </div>
@@ -52,7 +52,7 @@
 <footer class="ng-footer ng-footer--minimal">
   <div class="ng-wrap ng-min-foot">
     <span>© <%= year %> <%= s.site_legal %></span>
-    <nav class="ng-min-foot-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %><a href="mailto:<%= s.email %>">Email</a></nav>
+    <nav class="ng-min-foot-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %><a href="mailto:<%= s.email %>">Email</a></nav>
   </div>
 </footer>
 <% } else { %>
@@ -86,15 +86,15 @@
         <p class="ng-footer-text"><%= s.site_description %></p>
       </div>
       <div>
-        <p class="ng-footer-head">Company</p>
-        <nav class="ng-footer-links"><% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %></nav>
+        <p class="ng-footer-head"><%= t('label.company') %></p>
+        <nav class="ng-footer-links"><% nav.footer_company.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %></nav>
       </div>
       <div>
-        <p class="ng-footer-head">More</p>
-        <nav class="ng-footer-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= item.label %></a><% }) %></nav>
+        <p class="ng-footer-head"><%= t('label.more') %></p>
+        <nav class="ng-footer-links"><% nav.footer_products.forEach(function(item){ %><a href="<%= item.url %>"><%= pick(item, "label") %></a><% }) %></nav>
       </div>
       <div>
-        <p class="ng-footer-head">Contact</p>
+        <p class="ng-footer-head"><%= t('label.contactTitle') %></p>
         <ul class="ng-footer-list">
           <li><%= s.address %></li>
           <li><a href="tel:<%= (s.phone || '').replace(/\s/g, '') %>"><%= s.phone %></a></li>
@@ -113,3 +113,6 @@
 <script src="/js/site.js" defer></script>
 </body>
 </html>
+
+<div class="ng-footer-lang"><%- include('langswitch') %></div>
+<%- include('whatsapp-btn', { waClass: 'ng-wa-float' }) %>

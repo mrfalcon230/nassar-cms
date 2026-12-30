@@ -163,14 +163,16 @@ router.post('/products', requireArea('products'), async (req, res, next) => {
         if (!name) return res.redirect('/admin/products/new');
         const now = new Date().toISOString();
         await run(
-            `INSERT INTO products (id, slug, name, category_id, blurb, specs, image, featured, published, position, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            `INSERT INTO products (id, slug, name, name_ar, category_id, blurb, blurb_ar, specs, image, featured, published, position, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 newId('prd_'),
                 slugify(body.slug || name, 'product'),
                 name,
+                String(body.name_ar || '').trim(),
                 body.category_id || null,
                 String(body.blurb || '').trim(),
+                String(body.blurb_ar || '').trim(),
                 JSON.stringify(specPairs(body)),
                 body.image_id || null,
                 body.featured ? 1 : 0,
@@ -194,13 +196,15 @@ router.post('/products/:id', requireArea('products'), async (req, res, next) => 
         if (!existing) return next();
         const name = String(body.name || '').trim() || existing.name;
         await run(
-            `UPDATE products SET slug = ?, name = ?, category_id = ?, blurb = ?, specs = ?, image = ?, featured = ?, published = ?, position = ?, updated_at = ?
+            `UPDATE products SET slug = ?, name = ?, name_ar = ?, category_id = ?, blurb = ?, blurb_ar = ?, specs = ?, image = ?, featured = ?, published = ?, position = ?, updated_at = ?
              WHERE id = ?`,
             [
                 slugify(body.slug || name, 'product'),
                 name,
+                String(body.name_ar || '').trim(),
                 body.category_id || null,
                 String(body.blurb || '').trim(),
+                String(body.blurb_ar || '').trim(),
                 JSON.stringify(specPairs(body)),
                 body.image_id || null,
                 body.featured ? 1 : 0,
@@ -245,12 +249,14 @@ router.post('/categories', requireArea('products'), async (req, res, next) => {
     try {
         const name = String(req.body.name || '').trim();
         if (!name) return res.redirect('/admin/categories');
-        await run('INSERT INTO categories (id, slug, name, tagline, blurb, art, position) VALUES (?, ?, ?, ?, ?, ?, ?)', [
+        await run('INSERT INTO categories (id, slug, name, name_ar, tagline, blurb, blurb_ar, art, position) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', [
             newId('cat_'),
             slugify(req.body.slug || name, 'category'),
             name,
+            String(req.body.name_ar || '').trim(),
             String(req.body.tagline || '').trim(),
             String(req.body.blurb || '').trim(),
+            String(req.body.blurb_ar || '').trim(),
             String(req.body.art || 'wire'),
             parseInt(req.body.position, 10) || 0,
         ]);
@@ -266,11 +272,13 @@ router.post('/categories/:id', requireArea('products'), async (req, res, next) =
         const existing = await get('SELECT * FROM categories WHERE id = ?', [req.params.id]);
         if (!existing) return next();
         const name = String(req.body.name || '').trim() || existing.name;
-        await run('UPDATE categories SET slug = ?, name = ?, tagline = ?, blurb = ?, art = ?, position = ? WHERE id = ?', [
+        await run('UPDATE categories SET slug = ?, name = ?, name_ar = ?, tagline = ?, blurb = ?, blurb_ar = ?, art = ?, position = ? WHERE id = ?', [
             slugify(req.body.slug || name, 'category'),
             name,
+            String(req.body.name_ar || '').trim(),
             String(req.body.tagline || '').trim(),
             String(req.body.blurb || '').trim(),
+            String(req.body.blurb_ar || '').trim(),
             String(req.body.art || 'wire'),
             parseInt(req.body.position, 10) || 0,
             existing.id,
@@ -477,12 +485,14 @@ router.post('/pages', requireArea('pages'), async (req, res, next) => {
         if (!title) return res.redirect('/admin/pages/new');
         const now = new Date().toISOString();
         await run(
-            'INSERT INTO pages (id, slug, title, body, seo_title, seo_description, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            'INSERT INTO pages (id, slug, title, title_ar, body, body_ar, seo_title, seo_description, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [
                 newId('pg_'),
                 slugify(req.body.slug || title, 'page'),
                 title,
+                String(req.body.title_ar || '').trim(),
                 sanitizeHtml(req.body.body || ''),
+                sanitizeHtml(req.body.body_ar || ''),
                 String(req.body.seo_title || '').trim() || title,
                 String(req.body.seo_description || '').trim(),
                 req.body.published ? 1 : 0,
@@ -503,11 +513,13 @@ router.post('/pages/:id', requireArea('pages'), async (req, res, next) => {
         if (!existing) return next();
         const title = String(req.body.title || '').trim() || existing.title;
         await run(
-            'UPDATE pages SET slug = ?, title = ?, body = ?, seo_title = ?, seo_description = ?, published = ?, updated_at = ? WHERE id = ?',
+            'UPDATE pages SET slug = ?, title = ?, title_ar = ?, body = ?, body_ar = ?, seo_title = ?, seo_description = ?, published = ?, updated_at = ? WHERE id = ?',
             [
                 slugify(req.body.slug || title, 'page'),
                 title,
+                String(req.body.title_ar || '').trim(),
                 sanitizeHtml(req.body.body || ''),
+                sanitizeHtml(req.body.body_ar || ''),
                 String(req.body.seo_title || '').trim() || title,
                 String(req.body.seo_description || '').trim(),
                 req.body.published ? 1 : 0,
@@ -749,8 +761,9 @@ router.post('/navigation', requireArea('settings'), async (req, res, next) => {
     try {
         const ids = [].concat(req.body.id || []);
         for (const id of ids) {
-            await run('UPDATE nav_items SET label = ?, url = ?, position = ?, visible = ? WHERE id = ?', [
+            await run('UPDATE nav_items SET label = ?, label_ar = ?, url = ?, position = ?, visible = ? WHERE id = ?', [
                 String(req.body[`label_${id}`] || '').trim(),
+                String(req.body[`label_ar_${id}`] || '').trim(),
                 String(req.body[`url_${id}`] || '').trim(),
                 parseInt(req.body[`position_${id}`], 10) || 0,
                 req.body[`visible_${id}`] ? 1 : 0,
@@ -769,9 +782,10 @@ router.post('/navigation/add', requireArea('settings'), async (req, res, next) =
         const label = String(req.body.label || '').trim();
         const url = String(req.body.url || '').trim();
         if (label && url) {
-            await run('INSERT INTO nav_items (id, label, url, location, position, visible) VALUES (?, ?, ?, ?, ?, 1)', [
+            await run('INSERT INTO nav_items (id, label, label_ar, url, location, position, visible) VALUES (?, ?, ?, ?, ?, ?, 1)', [
                 newId('nav_'),
                 label,
+                String(req.body.label_ar || '').trim(),
                 url,
                 String(req.body.location || 'header'),
                 parseInt(req.body.position, 10) || 99,
@@ -811,6 +825,11 @@ const SETTING_FIELDS = [
     ['seo_title', 'Default SEO title'],
     ['seo_description', 'Default SEO description'],
     ['quote_notice', 'Quote page notice'],
+    ['whatsapp_number', 'WhatsApp number (with country code)'],
+    ['hero_video', 'Hero video URL (mp4, leave empty to use images)'],
+    ['hero_poster', 'Hero video poster (media ID)'],
+    ['hero_slides', 'Hero slides (media IDs or image URLs, comma separated)'],
+    ['hero_animation', 'Hero animation (kenburns or fade)'],
 ];
 
 const THEME_FIELD = 'theme';
