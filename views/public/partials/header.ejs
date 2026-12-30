@@ -8,7 +8,6 @@
   <nav class="ng-wrap ng-ed-nav" aria-label="Main">
     <% nav.header.forEach(function(item){ %><a href="<%= item.url %>" <%= (path === item.url || (item.url !== '/' && path.indexOf(item.url) === 0)) ? 'aria-current="page"' : '' %>><%= pick(item, "label") %></a><% }) %>
     <%- include('langswitch') %>
-    <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--mini' }) %>
     <a href="/cart" class="ng-ed-cart"><%= t('label.list') %> (<span data-cart-count>0</span>)</a>
   </nav>
   <button type="button" class="ng-ed-burger" aria-label="<%= tstr('Menu') %>" data-menu-toggle><%= tstr('Menu') %></button>
@@ -23,8 +22,7 @@
     <div class="ng-ind-actions">
       <a href="tel:<%= (s.phone || '').replace(/\s/g, '') %>" class="ng-ind-phone"><%= s.phone %></a>
       <%- include('langswitch') %>
-      <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--mini' }) %>
-      <a href="/cart" class="ng-ind-cart"><%= t('label.quoteList') %> <span data-cart-count>0</span></a>
+        <a href="/cart" class="ng-ind-cart"><%= t('label.quoteList') %> <span data-cart-count>0</span></a>
       <button type="button" class="ng-burger" aria-label="<%= tstr('Menu') %>" data-menu-toggle><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -38,8 +36,7 @@
     <a href="/" class="ng-brand"><span class="ng-logo"><span class="ng-logo-words"><strong>NASSAR GROUP</strong></span></span></a>
     <div class="ng-min-actions">
       <%- include('langswitch') %>
-      <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--mini' }) %>
-      <a href="/cart"><%= t('label.list') %> <span data-cart-count>0</span></a>
+        <a href="/cart"><%= t('label.list') %> <span data-cart-count>0</span></a>
       <button type="button" class="ng-burger" aria-label="<%= tstr('Menu') %>" data-menu-toggle>☰</button>
     </div>
   </div>
@@ -75,8 +72,7 @@
       </nav>
       <div class="ng-bar-actions">
         <%- include('langswitch') %>
-        <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--mini' }) %>
-        <a href="/cart" class="ng-cartbtn" aria-label="Quote list">
+            <a href="/cart" class="ng-cartbtn" aria-label="Quote list">
           <span class="ng-cartbtn-label"><%= t('label.list') %></span>
           <span class="ng-cartbtn-count" data-cart-count>0</span>
         </a>
