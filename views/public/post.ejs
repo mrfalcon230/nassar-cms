@@ -15,7 +15,7 @@
       <div class="ng-wrap"><figure class="ng-article-cover"><img src="/media/<%= post.cover_image %>" alt="<%= pick(post, "title") %>"></figure></div>
     <% } %>
     <div class="ng-wrap ng-article-body">
-      <%- post.body %>
+      <%- (lang === 'ar' && post.body_ar) ? post.body_ar : post.body %>
     </div>
   </article>
   <% if (related.length) { %>
