@@ -30,7 +30,7 @@
             </div>
             <button type="button" class="ng-btn ng-btn--orange" data-add="<%= product.slug %>" data-name="<%= pick(product, "name") %>" data-qty-source><%= t('cta.addQuote') %></button>
             <a href="/cart" class="ng-btn ng-btn--quiet"><%= t('label.list') %></a>
-            <%- include('whatsapp-btn', { waClass: 'ng-wa-btn--block', waText: (pick(product, "name") + " — " + s.site_name) }) %>
+            <%- include('partials/whatsapp-btn', { waClass: 'ng-wa-btn--block', waText: (pick(product, "name") + " — " + s.site_name) }) %>
           </div>
         </div>
       </div>

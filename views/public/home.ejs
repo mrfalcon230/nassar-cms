@@ -7,7 +7,7 @@
       <p class="ng-kicker"><%= t('label.since') %></p>
       <h1 class="ng-ed-title"><%= s.tagline %>.</h1>
       <p class="ng-ed-lede"><%= s.site_description %></p>
-      <%- include('hero-media') %>
+      <%- include('partials/hero-media') %>
       <div class="ng-ed-meta">
         <span><%= categories.length %> <%= t('label.lines') %></span>
         <span>Export to 30+ markets</span>
@@ -40,13 +40,13 @@
     <div class="ng-wrap">
       <h1 class="ng-min-title"><%= s.tagline %>.</h1>
       <p class="ng-min-lede"><%= s.site_description %></p>
-      <%- include('hero-media') %>
+      <%- include('partials/hero-media') %>
       <div class="ng-min-links"><a href="/products"><%= t('cta.allProducts') %></a><a href="/blog"><%= t('label.posts') %></a><a href="/contact"><%= t('label.contactTitle') %></a></div>
     </div>
   </section>
 <% } else { %>
   <section class="ng-hero<%= (s.hero_video || s.hero_slides) ? ' ng-hero--media' : '' %>">
-    <%- include('hero-media') %>
+    <%- include('partials/hero-media') %>
     <div class="ng-wrap ng-hero-inner">
       <div class="ng-hero-copy">
         <p class="ng-kicker ng-kicker--light"><%= t('label.since') %></p>
